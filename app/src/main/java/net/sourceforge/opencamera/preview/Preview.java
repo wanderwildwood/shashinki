@@ -4981,9 +4981,19 @@ public class Preview implements SurfaceHolder.Callback, TextureView.SurfaceTextu
                 Log.d(TAG, "preview_too_dark? " + preview_too_dark);
                 Log.d(TAG, "fps_value: " + fps_value);
             }
-            if( fps_value.equals("default") && using_android_l ) {
+            if( fps_value.equals("default") && using_android_l && !isVideoHighSpeed() ) {
+                // Lens: on the Kompakt, leaving the range unset lets the recording session hold a
+                // fixed 30 frames a second, which caps each frame at 1/30 s; in a dim room the
+                // picture then comes out black, on screen and in the file, where a photo of the
+                // same scene (1/8 s) is fine. So ask for the range that still reaches 30 and
+                // goes lowest (5 to 30 on the Kompakt): bright scenes keep 30, dim ones slow down.
+                selected_fps = chooseBestPreviewFps(fps_ranges);
                 if( MyDebug.LOG )
-                    Log.d(TAG, "don't set preview fps for camera2 and default fps video");
+                    Log.d(TAG, "camera2, default fps video: widest range up to 30, for dim light");
+            }
+            else if( fps_value.equals("default") && using_android_l ) {
+                if( MyDebug.LOG )
+                    Log.d(TAG, "don't set preview fps for camera2 high speed video");
             }
             else if( fps_value.equals("default") && preview_too_dark ) {
                 selected_fps = chooseBestPreviewFps(fps_ranges);
