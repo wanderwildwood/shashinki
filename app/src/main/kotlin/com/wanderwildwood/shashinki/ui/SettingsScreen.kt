@@ -136,6 +136,7 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
         val location = prefs.getBoolean(PreferenceKeys.LocationPreferenceKey, false)
         val qr = prefs.getBoolean(Defaults.QR, true)
         val grid = prefs.getBoolean(Defaults.GRID, false)
+        val tapCapture = prefs.getString(PreferenceKeys.TouchCapturePreferenceKey, "none") == "single"
         val folder = prefs.getString(PreferenceKeys.SaveLocationPreferenceKey, "Camera") ?: "Camera"
         PagedColumn(modifier = Modifier.fillMaxSize().padding(padding), contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 12.dp)) {
             item { Spacer(Modifier.height(8.dp)) }
@@ -226,6 +227,16 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
                     on = qr,
                 ) {
                     prefs.edit().putBoolean(Defaults.QR, it).apply()
+                    changed()
+                }
+            }
+            item {
+                Toggle(
+                    title = stringResource(R.string.shashinki_tap_capture),
+                    note = stringResource(R.string.shashinki_tap_capture_note),
+                    on = tapCapture,
+                ) {
+                    prefs.edit().putString(PreferenceKeys.TouchCapturePreferenceKey, if (it) "single" else "none").apply()
                     changed()
                 }
             }

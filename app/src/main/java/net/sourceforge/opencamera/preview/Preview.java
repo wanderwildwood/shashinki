@@ -721,15 +721,15 @@ public class Preview implements SurfaceHolder.Callback, TextureView.SurfaceTextu
         // we don't rely purely on isFocusWaiting(), as sometimes the focus can be really quick
         if( MyDebug.LOG )
             Log.d(TAG, "focus_started_time: " + focus_started_time);
-        boolean clear_focus_areas = has_focus_area && focus_area_time != -1  && (System.currentTimeMillis() - focus_area_time) < ViewConfiguration.getDoubleTapTimeout();
+        boolean touch_capture = takePhotoOnTouch();
+        boolean clear_focus_areas = !touch_capture && has_focus_area && focus_area_time != -1  && (System.currentTimeMillis() - focus_area_time) < ViewConfiguration.getDoubleTapTimeout();
         cancelAutoFocus();
 
-        boolean touch_capture = applicationInterface.getTouchCapturePref();
-
         // don't set focus areas on touch if the user is touching to unpause!
-        // similarly if doing single touch to capture (we go straight to taking a photo)
-        // and not supported for camera extensions
-        if( camera_controller != null && !this.using_face_detection && !was_paused && !touch_capture && !camera_controller.isCameraExtension() ) {
+        // and not supported for camera extensions.
+        // Lens: with touch to capture the tap still sets the focus/metering area; takePhoto() then waits
+        // for the focus that setting started (upstream skipped this and went straight to the photo).
+        if( camera_controller != null && !this.using_face_detection && !was_paused && !camera_controller.isCameraExtension() ) {
             if( clear_focus_areas ) {
                 // double tap to clear focus areas
                 // also if we were in autofocus_in_continuous_mode mode, reset back to continuous mode
@@ -875,6 +875,14 @@ public class Preview implements SurfaceHolder.Callback, TextureView.SurfaceTextu
         }
     }
 
+    /** Returns whether a single tap on the viewfinder takes the photo. Lens: photos only. In video mode
+     *  upstream would start and stop recording on a tap; here a tap only focuses, so a stray touch
+     *  cannot end a recording.
+     */
+    private boolean takePhotoOnTouch() {
+        return applicationInterface.getTouchCapturePref() && !is_video;
+    }
+
     /** Returns whether we will take a photo on a double tap.
      */
     private boolean takePhotoOnDoubleTap() {
@@ -895,7 +903,7 @@ public class Preview implements SurfaceHolder.Callback, TextureView.SurfaceTextu
             applicationInterface.requestTakePhoto();
             return true;
         }
-        if( applicationInterface.getTouchCapturePref() ) {
+        if( takePhotoOnTouch() ) {
             // return true to disable double-tap-drag zoom gesture, as we don't want this when using single tap to capture either
             return true;
         }

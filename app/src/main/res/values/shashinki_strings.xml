@@ -66,6 +66,8 @@
     <string name="shashinki_location">Where a photo was taken</string>
     <string name="shashinki_location_note">Written into each photo. Anyone you send it to can read it.</string>
     <string name="shashinki_grid">Grid</string>
+    <string name="shashinki_tap_capture">Tap the viewfinder to take the picture</string>
+    <string name="shashinki_tap_capture_note">A tap sets focus and exposure there, then takes the picture. Photos only.</string>
     <string name="shashinki_qr">Read codes</string>
     <string name="shashinki_qr_note">A QR code in the viewfinder, or a barcode in the square, is shown on its own, with the app it belongs to and Wallet to keep it. Nothing opens until you press.</string>
 
