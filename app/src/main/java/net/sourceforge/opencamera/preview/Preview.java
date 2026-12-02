@@ -390,7 +390,7 @@ public class Preview implements SurfaceHolder.Callback, TextureView.SurfaceTextu
     // Lens: when a tap on the viewfinder takes the picture, the photo waits until this time at most
     // for the exposure to settle on the tapped spot; -1 if not waiting. Read once in takePhotoWhenFocused().
     private volatile long touch_capture_settle_deadline_ms = -1;
-    private static final long touch_capture_settle_timeout_c = 2000; // from the tap
+    private static final long touch_capture_settle_timeout_c = 3000; // from the tap
 
     // accelerometer and geomagnetic sensor info
     private static final float sensor_alpha = 0.8f; // for filter

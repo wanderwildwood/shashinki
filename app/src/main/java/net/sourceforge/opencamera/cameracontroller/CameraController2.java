@@ -325,9 +325,17 @@ public class CameraController2 extends CameraController {
     private int metering_sequence_id = -1; // sequence id of the first repeating request with the metering areas last set, -1 if unknown
     private long metering_frame_mark = -1; // the last frame number seen when those areas were set, -1 if never set
     private Runnable exposure_settled_cb; // waiting for exposure to settle, null if not
-    private boolean exposure_settle_saw_search; // whether AE/AWB was seen searching on a frame with the new areas
-    private int exposure_settle_quiet_frames; // frames with the new areas in a row on which AE/AWB was not searching
-    private static final int exposure_settle_quiet_frames_c = 4; // that many, never having seen a search, counts as settled
+    // Tracking of the frames taken with the new areas, from the first such frame on:
+    private boolean exposure_settle_tracking; // whether frames are being tracked since the areas were last set
+    private long exposure_settle_first_ms; // time the first frame with the new areas arrived, -1 if none yet
+    private int exposure_settle_frames; // frames with the new areas so far
+    private int exposure_settle_run; // frames in a row that are calm, and (if reported) whose exposure stays in the band below
+    private double exposure_settle_run_min, exposure_settle_run_max; // exposure time x sensitivity band over that run, 0 if not reported
+    private static final long exposure_settle_min_ms_c = 500; // never settled sooner than this after the new areas took effect...
+    private static final int exposure_settle_min_frames_c = 8; // ...nor in fewer frames than this
+    private static final int exposure_settle_run_frames_c = 6; // frames in a row whose exposure x sensitivity stays within...
+    private static final double exposure_settle_band_c = 1.03; // ...3%, with AE (and AWB) not searching where reported
+    private static final int exposure_settle_run_frames_no_exposure_c = 8; // calm frames in a row when exposure/sensitivity are not reported
     private static final int exposure_settle_stale_frames_c = 8; // frames after the mark that are surely taken with the new areas, if the sequence id is unknown
     private Integer capture_result_ae; // latest ae_state, null if not available
     private boolean is_flash_required; // whether capture_result_ae suggests FLASH_REQUIRED? Or in neither FLASH_REQUIRED nor CONVERGED, this stores the last known result
@@ -5025,8 +5033,12 @@ public class CameraController2 extends CameraController {
                 synchronized( background_camera_lock ) {
                     metering_sequence_id = last_repeating_sequence_id;
                     metering_frame_mark = Math.max(0, previewCaptureCallback.last_process_frame_number);
-                    exposure_settle_saw_search = false;
-                    exposure_settle_quiet_frames = 0;
+                    exposure_settle_tracking = true;
+                    exposure_settle_first_ms = -1;
+                    exposure_settle_frames = 0;
+                    exposure_settle_run = 0;
+                    exposure_settle_run_min = 0;
+                    exposure_settle_run_max = 0;
                 }
             }
         }
@@ -5040,14 +5052,12 @@ public class CameraController2 extends CameraController {
         long wait_ms = deadline_ms - System.currentTimeMillis();
         boolean run_now = false;
         synchronized( background_camera_lock ) {
-            if( metering_frame_mark == -1 || wait_ms <= 0 || handler == null || !hasCaptureSession() || sessionType != SessionType.SESSIONTYPE_NORMAL ) {
-                // no metering area set, out of time, or no exposure state to wait on
+            if( !exposure_settle_tracking || wait_ms <= 0 || handler == null || !hasCaptureSession() || sessionType != SessionType.SESSIONTYPE_NORMAL ) {
+                // no metering area set (or already settled), out of time, or no exposure state to wait on
                 run_now = true;
             }
             else {
                 exposure_settled_cb = done;
-                exposure_settle_saw_search = false;
-                exposure_settle_quiet_frames = 0;
                 handler.postDelayed(new Runnable() {
                     @Override
                     public void run() {
@@ -5069,6 +5079,7 @@ public class CameraController2 extends CameraController {
             if( exposure_settled_cb != cb )
                 return;
             exposure_settled_cb = null;
+            exposure_settle_tracking = false;
         }
         cb.run();
     }
@@ -8115,33 +8126,75 @@ public class CameraController2 extends CameraController {
             super.onCaptureCompleted(session, request, result); // API docs say this does nothing, but call it just to be safe (as with Google Camera)
         }
 
-        /** Lens: for runWhenExposureSettled(). Only frames taken with the metering areas last set
-         *  count, so a "converged" from before the tap does not.
+        /** Lens: for runWhenExposureSettled(). Tracks the frames taken with the metering areas last
+         *  set (a "converged" from before the tap does not count), and calls the waiting callback once
+         *  the exposure has settled: at least exposure_settle_min_ms_c and exposure_settle_min_frames_c
+         *  frames after the new areas took effect, then exposure time x sensitivity steady within
+         *  exposure_settle_band_c over exposure_settle_run_frames_c frames in a row, with AE and AWB
+         *  not searching on them where reported. The state flag alone is not trusted: a HAL can report
+         *  CONVERGED for frames before it starts a scan, and between the steps of a large change.
+         *  Without exposure time/sensitivity in the results, exposure_settle_run_frames_no_exposure_c
+         *  calm frames in a row are needed instead.
          */
         private void checkExposureSettled(CaptureResult result) {
             Runnable cb;
             synchronized( background_camera_lock ) {
-                cb = exposure_settled_cb;
-                if( cb == null )
+                if( !exposure_settle_tracking )
                     return;
                 boolean new_areas = ( metering_sequence_id != -1 && result.getSequenceId() >= metering_sequence_id )
                         || result.getFrameNumber() > metering_frame_mark + exposure_settle_stale_frames_c;
                 if( !new_areas )
                     return;
+                long now = System.currentTimeMillis();
+                if( exposure_settle_first_ms == -1 )
+                    exposure_settle_first_ms = now;
+                exposure_settle_frames++;
+
                 Integer ae_state = result.get(CaptureResult.CONTROL_AE_STATE);
                 Integer awb_state = result.get(CaptureResult.CONTROL_AWB_STATE);
                 boolean searching = ( ae_state != null && ( ae_state == CaptureResult.CONTROL_AE_STATE_SEARCHING || ae_state == CaptureResult.CONTROL_AE_STATE_PRECAPTURE ) )
                         || ( awb_state != null && awb_state == CaptureResult.CONTROL_AWB_STATE_SEARCHING );
+                Long exposure_time = result.get(CaptureResult.SENSOR_EXPOSURE_TIME);
+                Integer sensitivity = result.get(CaptureResult.SENSOR_SENSITIVITY);
+                double exposure = ( exposure_time != null && sensitivity != null && exposure_time > 0 && sensitivity > 0 ) ? ((double)exposure_time) * sensitivity : 0;
+
                 if( searching ) {
-                    exposure_settle_saw_search = true;
-                    exposure_settle_quiet_frames = 0;
-                    return;
+                    exposure_settle_run = 0;
                 }
-                exposure_settle_quiet_frames++;
-                if( !exposure_settle_saw_search && exposure_settle_quiet_frames < exposure_settle_quiet_frames_c )
-                    return; // the camera may not have started searching yet
+                else if( exposure > 0 ) {
+                    double run_min = exposure_settle_run > 0 && exposure_settle_run_min > 0 ? Math.min(exposure_settle_run_min, exposure) : exposure;
+                    double run_max = exposure_settle_run > 0 && exposure_settle_run_max > 0 ? Math.max(exposure_settle_run_max, exposure) : exposure;
+                    if( run_max > run_min * exposure_settle_band_c ) {
+                        // still moving: a new run starts at this frame
+                        exposure_settle_run = 1;
+                        exposure_settle_run_min = exposure;
+                        exposure_settle_run_max = exposure;
+                    }
+                    else {
+                        exposure_settle_run++;
+                        exposure_settle_run_min = run_min;
+                        exposure_settle_run_max = run_max;
+                    }
+                }
+                else {
+                    // exposure not reported: the run counts calm frames only
+                    exposure_settle_run++;
+                    exposure_settle_run_min = 0;
+                    exposure_settle_run_max = 0;
+                }
+
+                int run_needed = exposure > 0 ? exposure_settle_run_frames_c : exposure_settle_run_frames_no_exposure_c;
+                boolean settled = now - exposure_settle_first_ms >= exposure_settle_min_ms_c
+                        && exposure_settle_frames >= exposure_settle_min_frames_c
+                        && exposure_settle_run >= run_needed;
+                if( !settled )
+                    return;
+                cb = exposure_settled_cb;
+                if( cb == null )
+                    return; // keep tracking until a photo waits on it
+                exposure_settle_tracking = false;
                 if( MyDebug.LOG )
-                    Log.d(TAG, "exposure settled on the new metering area, ae_state " + ae_state + " awb_state " + awb_state);
+                    Log.d(TAG, "exposure settled on the new metering area after " + exposure_settle_frames + " frames, " + (now - exposure_settle_first_ms) + " ms");
             }
             fireExposureSettled(cb);
         }
