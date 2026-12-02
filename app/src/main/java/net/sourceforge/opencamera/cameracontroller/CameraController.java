@@ -658,6 +658,15 @@ public abstract class CameraController {
     public abstract void removeLocationInfo();
     public abstract void enableShutterSound(boolean enabled);
     public abstract boolean setFocusAndMeteringArea(List<CameraController.Area> areas);
+    /** Lens: calls done once, when auto-exposure (and auto white balance, where reported) has
+     *  settled on the metering area last set with setFocusAndMeteringArea(), judged only on frames
+     *  taken with that area; or when deadline_ms (System.currentTimeMillis() time) is reached,
+     *  whichever comes first. done may run on a background thread.
+     *  This default (the old camera API, which reports no exposure state) calls done at once.
+     */
+    public void runWhenExposureSettled(Runnable done, long deadline_ms) {
+        done.run();
+    }
     public abstract void clearFocusAndMetering();
     public abstract List<CameraController.Area> getFocusAreas();
     public abstract List<CameraController.Area> getMeteringAreas();

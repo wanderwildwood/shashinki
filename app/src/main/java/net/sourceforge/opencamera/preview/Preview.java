@@ -387,6 +387,10 @@ public class Preview implements SurfaceHolder.Callback, TextureView.SurfaceTextu
     private boolean take_photo_after_autofocus; // set to take a photo when the in-progress autofocus has completed; if setting, remember to call camera_controller.setCaptureFollowAutofocusHint()
     private boolean successfully_focused;
     private long successfully_focused_time = -1;
+    // Lens: when a tap on the viewfinder takes the picture, the photo waits until this time at most
+    // for the exposure to settle on the tapped spot; -1 if not waiting. Read once in takePhotoWhenFocused().
+    private volatile long touch_capture_settle_deadline_ms = -1;
+    private static final long touch_capture_settle_timeout_c = 2000; // from the tap
 
     // accelerometer and geomagnetic sensor info
     private static final float sensor_alpha = 0.8f; // for filter
@@ -776,7 +780,13 @@ public class Preview implements SurfaceHolder.Callback, TextureView.SurfaceTextu
             // We go via ApplicationInterface instead of going direct to Preview.takePicturePressed(), so that
             // the application can handle same as if user had pressed shutter button (needed so that this works
             // correctly in Panorama mode).
+            // Lens: the tap moved the metering area too, so the photo waits for the exposure to settle there
+            // (a photo taken at once came out exposed for the old area). Only for a single photo taken now:
+            // not on the self-timer, and dropped if no photo started.
+            touch_capture_settle_deadline_ms = System.currentTimeMillis() + touch_capture_settle_timeout_c;
             applicationInterface.requestTakePhoto();
+            if( this.phase != PHASE_TAKING_PHOTO )
+                touch_capture_settle_deadline_ms = -1;
             return true;
         }
 
@@ -6665,6 +6675,30 @@ public class Preview implements SurfaceHolder.Callback, TextureView.SurfaceTextu
                 Log.d(TAG, "don't take photo, preview is still opening");
             this.phase = PHASE_NORMAL;
             applicationInterface.cameraInOperation(false, false);
+            return;
+        }
+
+        // Lens: a tap that takes the picture also moved the metering area; focus is done by now, so wait
+        // (up to the deadline) for the exposure to settle there before taking the photo.
+        long settle_deadline_ms = touch_capture_settle_deadline_ms;
+        touch_capture_settle_deadline_ms = -1;
+        if( settle_deadline_ms != -1 && !continuous_fast_burst && remaining_repeat_photos == 0 && !is_video
+                && camera_controller.getBurstType() == CameraController.BurstType.BURSTTYPE_NONE ) {
+            if( MyDebug.LOG )
+                Log.d(TAG, "touch to capture: wait for exposure to settle");
+            final CameraController settle_controller = camera_controller;
+            settle_controller.runWhenExposureSettled(new Runnable() {
+                @Override
+                public void run() {
+                    // the camera may have closed or switched meanwhile
+                    if( camera_controller != settle_controller || phase != PHASE_TAKING_PHOTO ) {
+                        if( MyDebug.LOG )
+                            Log.d(TAG, "touch to capture: no longer taking this photo");
+                        return;
+                    }
+                    takePhotoWhenFocused(false);
+                }
+            }, settle_deadline_ms);
             return;
         }
 

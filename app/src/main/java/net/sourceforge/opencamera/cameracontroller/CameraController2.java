@@ -320,6 +320,15 @@ public class CameraController2 extends CameraController {
 
     private boolean has_received_frame;
     private boolean capture_result_is_ae_scanning;
+    // Lens: for runWhenExposureSettled() (tap the viewfinder to take the picture). Guarded by background_camera_lock.
+    private int last_repeating_sequence_id = -1; // sequence id of the last repeating request set on the normal session, -1 if unknown
+    private int metering_sequence_id = -1; // sequence id of the first repeating request with the metering areas last set, -1 if unknown
+    private long metering_frame_mark = -1; // the last frame number seen when those areas were set, -1 if never set
+    private Runnable exposure_settled_cb; // waiting for exposure to settle, null if not
+    private boolean exposure_settle_saw_search; // whether AE/AWB was seen searching on a frame with the new areas
+    private int exposure_settle_quiet_frames; // frames with the new areas in a row on which AE/AWB was not searching
+    private static final int exposure_settle_quiet_frames_c = 4; // that many, never having seen a search, counts as settled
+    private static final int exposure_settle_stale_frames_c = 8; // frames after the mark that are surely taken with the new areas, if the sequence id is unknown
     private Integer capture_result_ae; // latest ae_state, null if not available
     private boolean is_flash_required; // whether capture_result_ae suggests FLASH_REQUIRED? Or in neither FLASH_REQUIRED nor CONVERGED, this stores the last known result
     private boolean modified_from_camera_settings;
@@ -5012,8 +5021,56 @@ public class CameraController2 extends CameraController {
             catch(CameraAccessException e) {
                 MyDebug.logStackTrace(TAG, "failed to set focus and/or metering regions", e);
             }
+            if( has_metering ) {
+                synchronized( background_camera_lock ) {
+                    metering_sequence_id = last_repeating_sequence_id;
+                    metering_frame_mark = Math.max(0, previewCaptureCallback.last_process_frame_number);
+                    exposure_settle_saw_search = false;
+                    exposure_settle_quiet_frames = 0;
+                }
+            }
         }
         return has_focus;
+    }
+
+    @Override
+    public void runWhenExposureSettled(final Runnable done, long deadline_ms) {
+        if( MyDebug.LOG )
+            Log.d(TAG, "runWhenExposureSettled");
+        long wait_ms = deadline_ms - System.currentTimeMillis();
+        boolean run_now = false;
+        synchronized( background_camera_lock ) {
+            if( metering_frame_mark == -1 || wait_ms <= 0 || handler == null || !hasCaptureSession() || sessionType != SessionType.SESSIONTYPE_NORMAL ) {
+                // no metering area set, out of time, or no exposure state to wait on
+                run_now = true;
+            }
+            else {
+                exposure_settled_cb = done;
+                exposure_settle_saw_search = false;
+                exposure_settle_quiet_frames = 0;
+                handler.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        if( MyDebug.LOG )
+                            Log.d(TAG, "exposure did not settle in time, take the photo anyway");
+                        fireExposureSettled(done);
+                    }
+                }, wait_ms);
+            }
+        }
+        if( run_now )
+            done.run();
+    }
+
+    /** Lens: calls cb if it is still the one waiting for exposure to settle, so it runs once only.
+     */
+    private void fireExposureSettled(Runnable cb) {
+        synchronized( background_camera_lock ) {
+            if( exposure_settled_cb != cb )
+                return;
+            exposure_settled_cb = null;
+        }
+        cb.run();
     }
     
     @Override
@@ -5191,6 +5248,7 @@ public class CameraController2 extends CameraController {
         if( MyDebug.LOG )
             Log.d(TAG, "setRepeatingRequest");
         synchronized( background_camera_lock ) {
+            last_repeating_sequence_id = -1; // Lens: unknown unless set below
             if( !hasCaptureSession() ) {
                 if( MyDebug.LOG )
                     Log.d(TAG, "no camera or capture session");
@@ -5208,7 +5266,7 @@ public class CameraController2 extends CameraController {
                     captureSessionHighSpeed.setRepeatingBurst(mPreviewBuilderBurst, previewCaptureCallback, handler);
                 }
                 else {
-                    captureSession.setRepeatingRequest(request, previewCaptureCallback, handler);
+                    last_repeating_sequence_id = captureSession.setRepeatingRequest(request, previewCaptureCallback, handler);
                 }
                 if( MyDebug.LOG )
                     Log.d(TAG, "setRepeatingRequest done");
@@ -8057,6 +8115,37 @@ public class CameraController2 extends CameraController {
             super.onCaptureCompleted(session, request, result); // API docs say this does nothing, but call it just to be safe (as with Google Camera)
         }
 
+        /** Lens: for runWhenExposureSettled(). Only frames taken with the metering areas last set
+         *  count, so a "converged" from before the tap does not.
+         */
+        private void checkExposureSettled(CaptureResult result) {
+            Runnable cb;
+            synchronized( background_camera_lock ) {
+                cb = exposure_settled_cb;
+                if( cb == null )
+                    return;
+                boolean new_areas = ( metering_sequence_id != -1 && result.getSequenceId() >= metering_sequence_id )
+                        || result.getFrameNumber() > metering_frame_mark + exposure_settle_stale_frames_c;
+                if( !new_areas )
+                    return;
+                Integer ae_state = result.get(CaptureResult.CONTROL_AE_STATE);
+                Integer awb_state = result.get(CaptureResult.CONTROL_AWB_STATE);
+                boolean searching = ( ae_state != null && ( ae_state == CaptureResult.CONTROL_AE_STATE_SEARCHING || ae_state == CaptureResult.CONTROL_AE_STATE_PRECAPTURE ) )
+                        || ( awb_state != null && awb_state == CaptureResult.CONTROL_AWB_STATE_SEARCHING );
+                if( searching ) {
+                    exposure_settle_saw_search = true;
+                    exposure_settle_quiet_frames = 0;
+                    return;
+                }
+                exposure_settle_quiet_frames++;
+                if( !exposure_settle_saw_search && exposure_settle_quiet_frames < exposure_settle_quiet_frames_c )
+                    return; // the camera may not have started searching yet
+                if( MyDebug.LOG )
+                    Log.d(TAG, "exposure settled on the new metering area, ae_state " + ae_state + " awb_state " + awb_state);
+            }
+            fireExposureSettled(cb);
+        }
+
         /** Updates cached information regarding the capture result status related to auto-exposure.
          */
         private void updateCachedAECaptureStatus(CaptureResult result) {
@@ -8469,6 +8558,8 @@ public class CameraController2 extends CameraController {
             last_process_frame_number = result.getFrameNumber();
 
             updateCachedAECaptureStatus(result);
+
+            checkExposureSettled(result);
 
             handleStateChange(request, result);
 
