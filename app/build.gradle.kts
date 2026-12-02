@@ -17,8 +17,8 @@ android {
         // The Kompakt runs Android 12 (API 31), and this targets it rather than upstream's 36.
         minSdk = 31
         targetSdk = 31
-        versionCode = 47
-        versionName = "0.1.46"
+        versionCode = 48
+        versionName = "0.1.47"
     }
 
     // A real keystore in signing/ signs every build type when it is present, so the
