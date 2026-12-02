@@ -6682,8 +6682,10 @@ public class Preview implements SurfaceHolder.Callback, TextureView.SurfaceTextu
         // (up to the deadline) for the exposure to settle there before taking the photo.
         long settle_deadline_ms = touch_capture_settle_deadline_ms;
         touch_capture_settle_deadline_ms = -1;
-        if( settle_deadline_ms != -1 && !continuous_fast_burst && remaining_repeat_photos == 0 && !is_video
-                && camera_controller.getBurstType() == CameraController.BurstType.BURSTTYPE_NONE ) {
+        // In every photo mode: HDR and Night base their manual exposures on the exposure cached from the
+        // preview when the capture starts, so they must start only after it has settled too (else an HDR
+        // photo taken by a tap on a lamp is bracketed around the exposure from before the tap).
+        if( settle_deadline_ms != -1 && !continuous_fast_burst && remaining_repeat_photos == 0 && !is_video ) {
             if( MyDebug.LOG )
                 Log.d(TAG, "touch to capture: wait for exposure to settle");
             final CameraController settle_controller = camera_controller;

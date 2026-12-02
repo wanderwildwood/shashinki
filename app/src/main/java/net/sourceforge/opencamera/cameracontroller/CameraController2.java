@@ -8123,6 +8123,11 @@ public class CameraController2 extends CameraController {
             }
             process(request, result);
             processCompleted(request, result);
+            // Lens: after processCompleted(), so that when this lets a tap-started photo go ahead, the cached
+            // exposure time and ISO an HDR/Night burst is based on already come from this frame (not the
+            // one before); and only for a frame that process() did not discard as out of date
+            if( result.getFrameNumber() >= last_process_frame_number )
+                checkExposureSettled(result);
             super.onCaptureCompleted(session, request, result); // API docs say this does nothing, but call it just to be safe (as with Google Camera)
         }
 
@@ -8145,6 +8150,8 @@ public class CameraController2 extends CameraController {
                         || result.getFrameNumber() > metering_frame_mark + exposure_settle_stale_frames_c;
                 if( !new_areas )
                     return;
+                if( modified_from_camera_settings )
+                    return; // a burst's own frames, during which the cached exposure is not updated: not the preview's
                 long now = System.currentTimeMillis();
                 if( exposure_settle_first_ms == -1 )
                     exposure_settle_first_ms = now;
@@ -8611,8 +8618,6 @@ public class CameraController2 extends CameraController {
             last_process_frame_number = result.getFrameNumber();
 
             updateCachedAECaptureStatus(result);
-
-            checkExposureSettled(result);
 
             handleStateChange(request, result);
 
