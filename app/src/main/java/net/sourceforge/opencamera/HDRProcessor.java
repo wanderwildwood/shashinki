@@ -860,22 +860,27 @@ public class HDRProcessor {
         return ( iso >= ISO_FOR_DARK && iso*exposure_time >= 69*1000000000L ) || exposure_time >= (1000000000L/5-10000L);
     }
 
+    /** Returns the megapixels the night (NR) photo will have for the given burst size and
+     *  capture ISO/exposure. Divides by 4 when the scene is low light (inSampleSize 2),
+     *  otherwise returns burstMp unchanged. Both the UI label and the capture path call
+     *  this so they use the same decision.
+     */
+    public static int getNightMegapixels(int burstMp, int iso, long exposure_time) {
+        return getAvgSampleSize(iso, exposure_time) > 1 ? burstMp / 4 : burstMp;
+    }
+
     private int cached_avg_sample_size = 1;
 
     /** As part of the noise reduction process, the caller should scale the input images down by the factor returned
      *  by this method. This both provides a spatial smoothing, as well as improving performance and memory usage.
      */
-    public int getAvgSampleSize(int capture_result_iso, long capture_result_exposure_tim) {
-        // If changing this, may also want to change the radius of the spatial filter in avg_brighten.rs ?
-        //this.cached_avg_sample_size = (n_images>=8) ? 2 : 1;
-        this.cached_avg_sample_size = sceneIsLowLight(capture_result_iso, capture_result_exposure_tim) ? 2 : 1;
-        //this.cached_avg_sample_size = 1;
-        //this.cached_avg_sample_size = 2;
-        if( MyDebug.LOG )
-            Log.d(TAG, "getAvgSampleSize: " + cached_avg_sample_size);
-        return cached_avg_sample_size;
+    public static int getAvgSampleSize(int capture_result_iso, long capture_result_exposure_tim) {
+        return sceneIsLowLight(capture_result_iso, capture_result_exposure_tim) ? 2 : 1;
     }
 
+    /** Returns the sample size that was cached by the last call to
+     *  [getAvgSampleSize] on this instance. Only valid after calling the static version.
+     */
     public int getAvgSampleSize() {
         return cached_avg_sample_size;
     }
@@ -1064,7 +1069,7 @@ public class HDRProcessor {
             //final int scale_align_size = Math.max(4 / this.cached_avg_sample_size, 1);
             final int scale_align_size = (zoom_factor > 3.9f) ?
                     1 :
-                    Math.max(4 / this.getAvgSampleSize(iso, exposure_time), 1);
+                    Math.max(4 / getAvgSampleSize(iso, exposure_time), 1);
             if( MyDebug.LOG )
                 Log.d(TAG, "scale_align_size: " + scale_align_size);
             boolean crop_to_centre = true;

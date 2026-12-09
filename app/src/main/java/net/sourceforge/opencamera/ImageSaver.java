@@ -1348,7 +1348,7 @@ public class ImageSaver extends Thread {
             {
                 try {
                     long time_s = System.currentTimeMillis();
-                    int inSampleSize = hdrProcessor.getAvgSampleSize(request.iso, request.exposure_time);
+                    int inSampleSize = HDRProcessor.getAvgSampleSize(request.iso, request.exposure_time);
                     //final boolean use_smp = false;
                     final boolean use_smp = true;
                     // n_smp_images is how many bitmaps to decompress at once if use_smp==true. Beware of setting too high -

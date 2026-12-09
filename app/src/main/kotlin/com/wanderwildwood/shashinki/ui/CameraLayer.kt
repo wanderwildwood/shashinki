@@ -229,16 +229,15 @@ object CameraLayer {
         val preview = activity.preview ?: return 0
         if (activity.applicationInterface.photoMode != MyApplicationInterface.PhotoMode.NoiseReduction || preview.isVideo) return 0
         val size = preview.getBurstPictureSize() ?: return 0
-        var mp = megapixels(size.width, size.height)
+        val burstMp = megapixels(size.width, size.height)
         val cc = preview.cameraController
         if (cc != null && cc.captureResultHasIso() && cc.captureResultHasExposureTime()) {
-            val iso = cc.captureResultIso()
-            val exposure = cc.captureResultExposureTime()
-            if (net.sourceforge.opencamera.HDRProcessor.sceneIsLowLight(iso, exposure)) {
-                mp = mp / 4
-            }
+            val sampleSize = net.sourceforge.opencamera.HDRProcessor.getAvgSampleSize(
+                cc.captureResultIso(), cc.captureResultExposureTime()
+            )
+            return burstMp / (sampleSize * sampleSize)
         }
-        return mp
+        return burstMp
     }
 
     /**

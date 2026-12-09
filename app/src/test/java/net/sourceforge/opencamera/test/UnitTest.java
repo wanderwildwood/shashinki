@@ -1115,6 +1115,38 @@ public class UnitTest {
     }
 
     @Test
+    public void testGetAvgSampleSize() {
+        Log.d(TAG, "testGetAvgSampleSize");
+
+        // Low light → sample size 2
+        assertEquals(2, HDRProcessor.getAvgSampleSize(1600, 1000000000L / 10));
+        assertEquals(2, HDRProcessor.getAvgSampleSize(800, 1000000000L / 5));
+
+        // Not low light → sample size 1
+        assertEquals(1, HDRProcessor.getAvgSampleSize(800, 1000000000L / 25));
+        assertEquals(1, HDRProcessor.getAvgSampleSize(1000, 1000000000L / 12));
+    }
+
+    @Test
+    public void testGetNightMegapixels() {
+        Log.d(TAG, "testGetNightMegapixels");
+
+        // 8 MP burst in low light → 2 MP
+        assertEquals(2, HDRProcessor.getNightMegapixels(8, 1600, 1000000000L / 10));
+        assertEquals(3, HDRProcessor.getNightMegapixels(12, 800, 1000000000L / 5));
+
+        // 8 MP burst not in low light → 8 MP
+        assertEquals(8, HDRProcessor.getNightMegapixels(8, 800, 1000000000L / 25));
+        assertEquals(8, HDRProcessor.getNightMegapixels(8, 1000, 1000000000L / 12));
+
+        // 4 MP burst in low light → 1 MP
+        assertEquals(1, HDRProcessor.getNightMegapixels(4, 1600, 1000000000L / 10));
+
+        // Edge: burstMp not divisible by 4
+        assertEquals(3, HDRProcessor.getNightMegapixels(14, 1600, 1000000000L / 10));
+    }
+
+    @Test
     public void testISOButtonStrings() {
         Log.d(TAG, "testISOButtonStrings");
 
