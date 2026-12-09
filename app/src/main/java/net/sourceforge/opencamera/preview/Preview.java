@@ -7976,6 +7976,59 @@ public class Preview implements SurfaceHolder.Callback, TextureView.SurfaceTextu
         return photo_sizes.get(current_size_index);
     }
 
+    /** Choose the picture size index for burst/extension modes.
+     *  If the current size does not support the required burst/extension,
+     *  returns the index of the largest supporting size <= current;
+     *  if none, the largest supporting size overall; otherwise returns currentIndex unchanged.
+     */
+    public int chooseBurstPictureSizeIndex(int currentIndex, boolean want_burst, boolean want_extension, int extension) {
+        if( photo_sizes == null || photo_sizes.isEmpty() )
+            return currentIndex;
+        CameraController.Size current_size = photo_sizes.get(currentIndex);
+        if( current_size == null )
+            return currentIndex;
+        if( current_size.supportsRequirements(want_burst, want_extension, extension) )
+            return currentIndex;
+        CameraController.Size new_size = null;
+        int new_index = currentIndex;
+        for(int i=0;i<photo_sizes.size();i++) {
+            CameraController.Size size = photo_sizes.get(i);
+            if( size.supportsRequirements(want_burst, want_extension, extension) && size.width*size.height <= current_size.width*current_size.height ) {
+                if( new_size == null || size.width*size.height > new_size.width*new_size.height ) {
+                    new_index = i;
+                    new_size = size;
+                }
+            }
+        }
+        if( new_size == null ) {
+            for(int i=0;i<photo_sizes.size();i++) {
+                CameraController.Size size = photo_sizes.get(i);
+                if( size.supportsRequirements(want_burst, want_extension, extension) ) {
+                    if( new_size == null || size.width*size.height > new_size.width*new_size.height ) {
+                        new_index = i;
+                        new_size = size;
+                    }
+                }
+            }
+        }
+        return new_size != null ? new_index : currentIndex;
+    }
+
+    /** Returns the picture size that burst/extension modes will actually use.
+     *  For use by callers (e.g. the shashinki Night label) that need to know
+     *  the resolved size without modifying current_size_index.
+     */
+    public CameraController.Size getBurstPictureSize() {
+        if( photo_sizes == null || photo_sizes.isEmpty() )
+            return getCurrentPictureSize();
+        boolean want_burst = (camera_controller != null && camera_controller.isCaptureFastBurst()) || (applicationInterface != null && applicationInterface.getBurstForNoiseReduction());
+        int idx = chooseBurstPictureSizeIndex(current_size_index,
+            want_burst,
+            camera_controller != null && camera_controller.isCameraExtension(),
+            camera_controller != null && camera_controller.isCameraExtension() ? camera_controller.getCameraExtension() : -1);
+        return photo_sizes.get(idx);
+    }
+
     public VideoQualityHandler getVideoQualityHander() {
         return this.video_quality_handler;
     }
