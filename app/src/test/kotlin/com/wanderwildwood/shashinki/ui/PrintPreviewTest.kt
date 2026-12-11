@@ -39,7 +39,7 @@ class PrintPreviewTest {
     }
 
     @Test
-    fun decodingStepsDownAsFarAsThePreviewAllows() {
+    fun `decoding steps down as far as the preview allows`() {
         assertEquals(16, PrintPreview.sampleSize(4000, 3000)) // 250 x 187
         assertEquals(16, PrintPreview.sampleSize(3264, 2448)) // 204 x 153
         assertEquals(16, PrintPreview.sampleSize(3000, 4000)) // 187 x 250
@@ -136,7 +136,7 @@ class PrintPreviewTest {
     }
 
     @Test
-    fun aPreviewTooLargeForTheExifBlockIsNotAdded() {
+    fun `a preview too large for the EXIF block is not added`() {
         val before = photo()
         val room = PrintPreview.room(before)
         assertTrue(room in 60_000..65_535)

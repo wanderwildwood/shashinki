@@ -26,14 +26,14 @@ class SdCardTest {
     }
 
     @Test
-    fun onWithNoCardFallsBackToThePhoneAndSaysMissing() {
+    fun `on with no card falls back to the phone and says missing`() {
         val c = SdCard.choose(true, emptyList())
         assertEquals(SdCard.PHONE, c.volume)
         assertEquals(SdCard.Fallback.MISSING, c.why)
     }
 
     @Test
-    fun onWithAFullCardFallsBackToThePhoneAndSaysFull() {
+    fun `on with a full card falls back to the phone and says full`() {
         val c = SdCard.choose(true, listOf("1a2b-3c4d" to SdCard.MIN_FREE - 1))
         assertEquals(SdCard.PHONE, c.volume)
         assertEquals(SdCard.Fallback.FULL, c.why)
@@ -58,7 +58,7 @@ class SdCardTest {
     }
 
     @Test
-    fun thePhoneIsTheMediaCollectionsPrimaryVolume() {
+    fun `the phone is the media collection primary volume`() {
         assertEquals("external_primary", SdCard.PHONE)
     }
 }
