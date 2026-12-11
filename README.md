@@ -57,8 +57,9 @@ sixteen grays, a slow redraw, and is read outdoors as often as indoors. It is
   and a photo is saved there too, while the app gets a small preview of it.
 - **Read code** in the share sheet reads a code out of a picture — a screenshot of a ticket, a
   photo of a poster — and shows it on the same screen.
-- **Fourteen settings**: reading codes, picture size, video size, steady video, picture quality, a
-  self-timer, the shutter sound, writing where a photo was taken into it, tapping the viewfinder to
+- **Fifteen settings**: reading codes, picture size, video size, steady video, picture quality, a
+  self-timer, the shutter sound, writing where a photo was taken into it, a preview for printers
+  (a small copy kept inside each photo, which photo printers show before printing), tapping the viewfinder to
   take the picture, a grid, dark mode, the folder under DCIM, saving to the SD card (shown while a
   card is in the phone), and whether the gallery button opens Lens's own pictures or all of them.
   Dark mode follows the phone's dark setting unless you switch it here. Steady video is on to begin with: the camera takes out some of the shake of a

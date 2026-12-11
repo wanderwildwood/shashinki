@@ -54,7 +54,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 
 /**
- * Eight of Open Camera's 177 settings, reading QR codes, and saving to the SD card: the ones that change what a photo or a video is, or what
+ * Eight of Open Camera's 177 settings, reading QR codes, saving to the SD card, and a preview for printers: the ones that change what a photo or a video is, or what
  * taking one is like. The rest keep Open Camera's own defaults, which are good ones.
  *
  * Each row writes the same preference Open Camera's own settings screen wrote, under the same
@@ -135,6 +135,7 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
         val shutterSound = prefs.getBoolean(PreferenceKeys.ShutterSoundPreferenceKey, true)
         val location = prefs.getBoolean(PreferenceKeys.LocationPreferenceKey, false)
         val qr = prefs.getBoolean(Defaults.QR, true)
+        val printPreview = PrintPreview.on(activity)
         val grid = prefs.getBoolean(Defaults.GRID, false)
         val tapCapture = prefs.getString(PreferenceKeys.TouchCapturePreferenceKey, "none") == "single"
         val folder = prefs.getString(PreferenceKeys.SaveLocationPreferenceKey, "Camera") ?: "Camera"
@@ -221,6 +222,16 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
                             net.sourceforge.opencamera.PermissionHandler.MY_PERMISSIONS_REQUEST_LOCATION,
                         )
                     }
+                    changed()
+                }
+            }
+            item {
+                Toggle(
+                    title = stringResource(R.string.shashinki_print_preview),
+                    note = stringResource(R.string.shashinki_print_preview_note),
+                    on = printPreview,
+                ) {
+                    PrintPreview.set(activity, it)
                     changed()
                 }
             }

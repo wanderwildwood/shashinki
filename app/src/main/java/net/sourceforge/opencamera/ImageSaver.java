@@ -2114,6 +2114,14 @@ public class ImageSaver extends Thread {
                     }
                 }
 
+                // shashinki: the small copy photo printers show, added last, once every tag is written
+                if( !raw_only && !request.image_capture_intent && request.image_format == Request.ImageFormat.STD ) {
+                    long preview_s = System.currentTimeMillis();
+                    com.wanderwildwood.shashinki.ui.PrintPreview.addTo(main_activity, picFile, saveUri, bitmap);
+                    if( BuildConfig.DEBUG )
+                        Log.i(TAG, "save timing: preview " + (System.currentTimeMillis() - preview_s) + " ms, saved in " + (System.currentTimeMillis() - time_s) + " ms");
+                }
+
                 if( update_thumbnail ) {
                     // clear just in case we're unable to update this - don't want an out of date cached uri
                     storageUtils.clearLastMediaScanned();
