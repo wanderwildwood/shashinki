@@ -115,9 +115,18 @@
     <!-- Said in the viewfinder when the gallery button's chosen folder can no longer be read -->
     <string name="shashinki_gallery_folder_gone">The gallery button\'s folder cannot be read now: it may have been deleted. Choose the folder again in Settings.</string>
     <string name="shashinki_folder">Folder</string>
-    <string name="shashinki_folder_note">Under DCIM on the phone. A name only.</string>
+    <string name="shashinki_folder_note">Under DCIM. A name only.</string>
     <string name="shashinki_folder_empty">The folder needs a name.</string>
     <string name="shashinki_folder_bad">Not saved: a name only, with no slashes, and not . or ..</string>
+    <string name="shashinki_sd_card">Save to the SD card</string>
+    <!-- Settings, under the SD card switch while it is on but photos go to the phone -->
+    <string name="shashinki_sd_card_missing">No card in the phone now: photos and videos go to the phone.</string>
+    <string name="shashinki_sd_card_full">The card is full: photos and videos go to the phone.</string>
+    <!-- Said in the viewfinder once, when a photo or video went to the phone instead of the card -->
+    <string name="shashinki_sd_missing">No SD card in the phone, so this was saved to the phone.</string>
+    <string name="shashinki_sd_full">The SD card is full, so this was saved to the phone.</string>
+    <string name="shashinki_print_preview">Preview for printers</string>
+    <string name="shashinki_print_preview_note">A small copy kept inside each photo, which some photo printers show before printing.</string>
     <string name="shashinki_unknown">Not known until the camera opens</string>
     <!-- Marks the size in use in a list. %1$s is the size -->
     <string name="shashinki_in_use">"%1$s  ·  in use"</string>

@@ -54,7 +54,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 
 /**
- * Eight of Open Camera's 177 settings, and reading QR codes: the ones that change what a photo or a video is, or what
+ * Eight of Open Camera's 177 settings, reading QR codes, and saving to the SD card: the ones that change what a photo or a video is, or what
  * taking one is like. The rest keep Open Camera's own defaults, which are good ones.
  *
  * Each row writes the same preference Open Camera's own settings screen wrote, under the same
@@ -138,6 +138,10 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
         val grid = prefs.getBoolean(Defaults.GRID, false)
         val tapCapture = prefs.getString(PreferenceKeys.TouchCapturePreferenceKey, "none") == "single"
         val folder = prefs.getString(PreferenceKeys.SaveLocationPreferenceKey, "Camera") ?: "Camera"
+        // Shown while a card is in the phone, or while it is on, so it can still be turned off.
+        val sdOn = SdCard.on(activity)
+        val sdHere = SdCard.here(activity)
+        val sdChoice = SdCard.choice(activity)
         PagedColumn(modifier = Modifier.fillMaxSize().padding(padding), contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 12.dp)) {
             item { Spacer(Modifier.height(8.dp)) }
 
@@ -263,6 +267,22 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
                     value = "DCIM/$folder",
                     onClick = { folderOpen = true },
                 )
+            }
+            if (sdHere || sdOn) {
+                item {
+                    Toggle(
+                        title = stringResource(R.string.shashinki_sd_card),
+                        note = when (sdChoice.why) {
+                            SdCard.Fallback.MISSING -> stringResource(R.string.shashinki_sd_card_missing)
+                            SdCard.Fallback.FULL -> stringResource(R.string.shashinki_sd_card_full)
+                            SdCard.Fallback.NONE -> null
+                        },
+                        on = sdOn,
+                    ) {
+                        SdCard.set(activity, it)
+                        changed()
+                    }
+                }
             }
             item {
                 Setting(

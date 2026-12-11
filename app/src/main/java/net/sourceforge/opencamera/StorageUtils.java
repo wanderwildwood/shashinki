@@ -1671,6 +1671,11 @@ public class StorageUtils {
             // if we fail for SAF, don't fall back to the methods below, as this may be incorrect (especially for external SD card)
             return freeMemorySAF();
         }
+        // shashinki: saving to the SD card, the room on the card
+        Long card = com.wanderwildwood.shashinki.ui.SdCard.freeMegabytes(context);
+        if( card != null ) {
+            return card;
+        }
         // n.b., StatFs still seems to work with Android 10's scoped storage... (and there doesn't seem to be an official non-File based equivalent)
         try {
             File folder = getImageFolder();

@@ -1982,8 +1982,9 @@ public class ImageSaver extends Thread {
                 if( MyDebug.LOG )
                     Log.d(TAG, "use media store");
                 use_media_store = true;
+                // shashinki: the SD card when that is chosen and can take it, the phone otherwise
                 Uri folder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ?
-                        MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY) :
+                        MediaStore.Images.Media.getContentUri(com.wanderwildwood.shashinki.ui.SdCard.volumeForSaving(main_activity)) :
                         MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
                 contentValues = new ContentValues();
                 String picName = storageUtils.createMediaFilename(StorageUtils.MEDIA_TYPE_IMAGE, filename_suffix, 0, "." + extension, request.current_date);
@@ -2413,8 +2414,9 @@ public class ImageSaver extends Thread {
             }
             else if( MainActivity.useScopedStorage() ) {
                 use_media_store = true;
+                // shashinki: the SD card when that is chosen and can take it, the phone otherwise
                 Uri folder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ?
-                        MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY) :
+                        MediaStore.Images.Media.getContentUri(com.wanderwildwood.shashinki.ui.SdCard.volumeForSaving(main_activity)) :
                         MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
                 contentValues = new ContentValues();
                 String picName = storageUtils.createMediaFilename(StorageUtils.MEDIA_TYPE_IMAGE, filename_suffix, 0, ".dng", request.current_date);
