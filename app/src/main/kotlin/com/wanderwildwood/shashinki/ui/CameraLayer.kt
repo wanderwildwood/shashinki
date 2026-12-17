@@ -129,6 +129,13 @@ object CameraLayer {
     internal var trouble by mutableStateOf<Int?>(null)
 
     /**
+     * The Code tab: codes are read only while it is chosen, so a photo of a carpet or a street
+     * is never taken for one (t/15807 #41). It is a choice of this visit only: the camera
+     * opens on Photo, as it opened before.
+     */
+    internal var codes by mutableStateOf(false)
+
+    /**
      * The newest photo, as Open Camera hands its own gallery button a thumbnail of it. Shown in
      * the gallery circle: the one sign, besides the shutter's sound, that a photo was taken, and
      * a change in one small circle rather than an animation across the screen.
@@ -204,7 +211,8 @@ object CameraLayer {
         // The window coming back is the one the bar reads from: a photo or scan asked for by
         // another app opens a second window, which took this over while it was up.
         host = WeakReference(activity)
-        if (Defaults.qr(activity) || ScanRequest.asked(activity.intent)) CodeFrames.start() else CodeFrames.stop()
+        // Always: the Code tab can be chosen at any moment, and its frames come from this copy.
+        CodeFrames.start()
         refreshSoon()
     }
 
@@ -555,6 +563,9 @@ private fun Camera(activity: MainActivity) {
     // Another app asked for a scan: the square stays up, and the code goes straight back.
     val scan = remember(activity.intent) { ScanRequest.asked(activity.intent) }
     val formats = remember(activity.intent) { ScanRequest.formats(activity.intent) }
+    val photoAsked = remember(activity.intent) {
+        activity.intent?.action in listOf(MediaStore.ACTION_IMAGE_CAPTURE, MediaStore.ACTION_IMAGE_CAPTURE_SECURE)
+    }
     // The square to aim with comes up once a code is seen, and goes a while after it is not.
     var spottedAt by remember { mutableStateOf(0L) }
     var aiming by remember { mutableStateOf(false) }
@@ -566,7 +577,7 @@ private fun Camera(activity: MainActivity) {
     }
     QrWatch(
         activity,
-        enabled = found == null && !shot.video && !shot.failed && (scan || Defaults.qr(activity)),
+        enabled = found == null && !shot.video && !shot.failed && (scan || CameraLayer.codes),
         formats = if (scan) formats else QrReader.ALL,
         anywhere = scan,
         onSpotted = { if (!aiming || System.currentTimeMillis() - spottedAt > AIM_SHOWN_MS / 2) spottedAt = System.currentTimeMillis() },
@@ -602,7 +613,7 @@ private fun Camera(activity: MainActivity) {
         // picture still reaches Open Camera's preview, which focuses where it was tapped.
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (Defaults.grid(activity)) Grid()
-            if ((scan || aiming) && !shot.video) Aim(activity)
+            if ((scan || aiming || CameraLayer.codes) && !shot.video) Aim(activity)
             if (scan) ScanRequest.prompt(activity.intent)?.let { prompt ->
                 Surface(
                     color = MaterialTheme.colorScheme.surface,
@@ -679,21 +690,34 @@ private fun Camera(activity: MainActivity) {
                 .background(MaterialTheme.colorScheme.surface)
                 .padding(start = 11.dp),
         ) {
-            Mode(stringResource(R.string.shashinki_photo), chosen = !shot.video, enabled = !shot.recording, stone = true) {
+            val codes = CameraLayer.codes && !shot.video
+            Mode(stringResource(R.string.shashinki_photo), chosen = !shot.video && !codes, enabled = !shot.recording, stone = true) {
+                CameraLayer.codes = false
                 if (shot.video) {
                     activity.clickedSwitchVideo(null)
                     CameraLayer.refresh()
                 }
             }
             Mode(stringResource(R.string.shashinki_video), chosen = shot.video, enabled = !shot.recording, stone = true) {
+                CameraLayer.codes = false
                 if (!shot.video) {
                     activity.clickedSwitchVideo(null)
                     CameraLayer.refresh()
                 }
             }
+            // Not when another app asked for a photo or a scan: it wants that one thing back.
+            if (!scan && !photoAsked) {
+                Mode(stringResource(R.string.shashinki_code), chosen = codes, enabled = !shot.recording, stone = true) {
+                    CameraLayer.codes = true
+                    if (shot.video) {
+                        activity.clickedSwitchVideo(null)
+                        CameraLayer.refresh()
+                    }
+                }
+            }
             Spacer(Modifier.weight(1f))
             // Not while the timer counts down: the room is wanted for saying so on one line.
-            if (!shot.video && !shot.recording && !shot.onTimer) {
+            if (!shot.video && !codes && !shot.recording && !shot.onTimer) {
                 if (shot.canDro || shot.canHdr) {
                     // One word that says which HDR is on: plain when off, bold "HDR" for one
                     // shot, bold "HDR+" for three.

@@ -6,6 +6,7 @@
     <!-- Main screen -->
     <string name="shashinki_photo">Photo</string>
     <string name="shashinki_video">Video</string>
+    <string name="shashinki_code">Code</string>
     <!-- Photo modes. One press turns on Shadows (one shot with the dark parts brought up, nothing
          to line up, fine handheld: Open Camera's "DRO"); a second press is HDR, three exposures
          joined so bright skies keep their detail; a third turns it off -->
@@ -68,8 +69,6 @@
     <string name="shashinki_grid">Grid</string>
     <string name="shashinki_tap_capture">Tap the viewfinder to take the picture</string>
     <string name="shashinki_tap_capture_note">A tap sets focus and exposure there, then takes the picture. Photos only.</string>
-    <string name="shashinki_qr">Read codes</string>
-    <string name="shashinki_qr_note">A QR code in the viewfinder, or a barcode in the square, is shown on its own, with the app it belongs to and Wallet to keep it. Nothing opens until you press.</string>
 
     <!-- QR card: the kind of thing a code holds -->
     <string name="qr_kind_web">Web address</string>

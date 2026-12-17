@@ -300,6 +300,10 @@ internal fun QrWatch(
         if (!enabled || !resumed.isAtLeast(Lifecycle.State.RESUMED)) return@LaunchedEffect
         var focusedAt = 0L
         var screenUntil = 0L
+        // The last code read and when: a code is believed once it reads the same twice in a
+        // row, so a pattern in cloth or brick that once happens to add up opens nothing.
+        var lastRead: String? = null
+        var lastReadAt = 0L
         while (isActive) {
             val preview = activity.preview
             val view = preview?.view as? TextureView
@@ -336,8 +340,16 @@ internal fun QrWatch(
             if (preview.isTakingPhotoOrOnTimer || preview.isVideoRecording) continue
             when (seen) {
                 is QrReader.Seen.Code -> {
-                    view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
-                    report(describe(activity, seen.result), seen.result)
+                    val now = System.currentTimeMillis()
+                    val text = seen.result.text
+                    if (text == lastRead && now - lastReadAt < CONFIRM_MS) {
+                        lastRead = null
+                        view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+                        report(describe(activity, seen.result), seen.result)
+                    } else {
+                        lastRead = text
+                        lastReadAt = now
+                    }
                 }
                 is QrReader.Seen.Place -> {
                     spotted()
@@ -538,6 +550,8 @@ private fun keep(context: Context, drawn: Bitmap): Uri {
 private const val INTERVAL_MS = 330L
 /** Between the camera's frames: as fast as they read, with a breath for the rest of the phone. */
 private const val GAP_MS = 60L
+/** The two reads of one code that open it come within this of each other. */
+private const val CONFIRM_MS = 2_000L
 /** How long to wait for the camera's copy before reading the screen instead. */
 private const val FRAME_WAIT_MS = 600L
 /** Once the camera gave no copy, the screen is read this long before the camera is asked again. */

@@ -23,7 +23,6 @@ object Defaults {
     private const val STEADY_VIDEO = "shashinki_steady_video"
     private const val FULL_FRAME = "shashinki_full_frame"
     const val GRID = "shashinki_grid"
-    const val QR = "shashinki_qr"
 
     fun prefs(context: Context): SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
 
@@ -107,7 +106,4 @@ object Defaults {
     }
 
     fun grid(context: Context): Boolean = prefs(context).getBoolean(GRID, false)
-
-    /** Reading QR codes in the viewfinder: on unless turned off, so a code just works. */
-    fun qr(context: Context): Boolean = prefs(context).getBoolean(QR, true)
 }
