@@ -19,8 +19,8 @@
     <string name="shashinki_night_size">%1$s · %2$d MP</string>
     <!-- The title of the list of modes -->
     <string name="shashinki_mode">Mode</string>
-    <!-- Read aloud for the mode button. %1$s is the mode in use -->
-    <string name="shashinki_cd_mode">Mode: %1$s. Choose another</string>
+    <!-- Read aloud after the mode button's name, as what a press does: "double-tap to choose a mode" -->
+    <string name="shashinki_cd_mode">choose a mode</string>
     <!-- One sentence under each mode in the list. Short: all six rows share one page -->
     <string name="shashinki_mode_photo_note">A plain photo, taken the moment you press.</string>
     <string name="shashinki_mode_shadows_note">One shot with the dark parts brought up. As quick as Photo.</string>

@@ -727,7 +727,7 @@ private fun Camera(activity: MainActivity) {
                 } else {
                     stringResource(current.title)
                 },
-                description = stringResource(R.string.shashinki_cd_mode, stringResource(current.title)),
+                description = stringResource(R.string.shashinki_cd_mode),
                 enabled = !shot.recording && !shot.onTimer && !CameraLayer.capturing,
                 onClick = openModes,
             )
