@@ -29,15 +29,6 @@
     <string name="shashinki_mode_code_note">Reads a QR code or barcode held in front of the lens.</string>
     <!-- Added to the Night sentence. %1$d is megapixels -->
     <string name="shashinki_mode_night_size">Pictures are up to %1$d MP.</string>
-    <!-- The help page in settings: a short paragraph for each mode -->
-    <string name="shashinki_modes_help">What the modes do</string>
-    <string name="shashinki_modes_help_intro">The button at the left of the camera screen names the mode in use. Press it to choose another.</string>
-    <string name="shashinki_mode_photo_help">One picture, taken the moment you press the button. The one to use most of the time.</string>
-    <string name="shashinki_mode_shadows_help">One picture with its dark parts brought up, so a face against a window or a shaded corner comes out clearer. As quick as Photo and fine in the hand.</string>
-    <string name="shashinki_mode_hdr_help">Takes three pictures, one dark, one middling and one bright, and joins them, so a bright sky keeps its clouds while the ground stays clear. It takes a moment: hold the phone still, and expect blur from anything that moves.</string>
-    <string name="shashinki_mode_night_help">Takes a quick run of pictures and joins them into one with less grain, for indoors or dusk. Hold the phone still until it has finished. The camera gives these only at smaller sizes.</string>
-    <string name="shashinki_mode_video_help">Films with sound from one press of the button to the next. The flash button becomes a steady light to film by.</string>
-    <string name="shashinki_mode_code_help">Reads QR codes and barcodes. Hold one in front of the lens and what it says opens on its own screen. Codes are read only in this mode, so an ordinary photo never finds one by mistake.</string>
     <!-- Shown beside the mode while a video is being recorded -->
     <string name="shashinki_recording">Recording</string>
     <!-- Shown while HDR or Night takes its frames -->

@@ -3,10 +3,8 @@ package com.wanderwildwood.shashinki.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -82,55 +80,3 @@ private fun modeNote(mode: CameraMode, nightMaxMp: Int): String =
     } else {
         stringResource(mode.note)
     }
-
-/**
- * The help page in settings: the same modes, each with a short paragraph on what it does and
- * when it is the one to use. All of them are described, whichever this camera has, since a
- * page that left one out would not say why.
- */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun ModesHelp(nightMaxMp: Int, onClose: () -> Unit) {
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.surface,
-        topBar = {
-            TopAppBarMMD(
-                title = { TextMMD(text = stringResource(R.string.shashinki_modes_help)) },
-                navigationIcon = { BarButton(Icons.Close, stringResource(R.string.shashinki_cd_close), onClose) },
-            )
-        },
-    ) { padding ->
-        val modes = CameraMode.values()
-        PagedColumn(
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(start = 20.dp, end = 12.dp),
-        ) {
-            item {
-                TextMMD(
-                    text = stringResource(R.string.shashinki_modes_help_intro),
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
-                )
-            }
-            items(modes.size) { i ->
-                val mode = modes[i]
-                Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
-                    TextMMD(
-                        text = stringResource(mode.title),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Spacer(Modifier.height(2.dp))
-                    TextMMD(
-                        text = if (mode == CameraMode.NIGHT && nightMaxMp > 0) {
-                            stringResource(mode.help) + " " + stringResource(R.string.shashinki_mode_night_size, nightMaxMp)
-                        } else {
-                            stringResource(mode.help)
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-            }
-        }
-    }
-}

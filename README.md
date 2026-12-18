@@ -28,7 +28,7 @@ sixteen grays, a slow redraw, and is read outdoors as often as indoors. It is
   keeps its detail. Night joins several quick frames, for less grain in the dark, and says
   how many megapixels the picture will have, since the camera only does that at smaller sizes.
   All are Open Camera's own. HDR and Night say "Hold still" while they take their
-  frames. Settings has a page, "What the modes do", with a little more on each.
+  frames.
 - **Flash** cycles through automatic, off and on in place, as Mudita's own camera does. On is
   a steady light, lit from the moment it is chosen, so the picture can be framed by it.
 - **Tap the viewfinder** to focus there; pinch to zoom.

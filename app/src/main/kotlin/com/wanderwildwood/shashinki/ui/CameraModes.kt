@@ -14,21 +14,19 @@ enum class CameraMode(
     val title: Int,
     /** One sentence in the list of modes. */
     val note: Int,
-    /** A short paragraph on the help page in settings. */
-    val help: Int,
 ) {
-    PHOTO(R.string.shashinki_photo, R.string.shashinki_mode_photo_note, R.string.shashinki_mode_photo_help),
+    PHOTO(R.string.shashinki_photo, R.string.shashinki_mode_photo_note),
 
     /** Open Camera's DRO: one frame with the dark parts brought up. */
-    SHADOWS(R.string.shashinki_hdr, R.string.shashinki_mode_shadows_note, R.string.shashinki_mode_shadows_help),
+    SHADOWS(R.string.shashinki_hdr, R.string.shashinki_mode_shadows_note),
 
     /** Open Camera's HDR: three exposures joined. */
-    HDR(R.string.shashinki_hdr_plus, R.string.shashinki_mode_hdr_note, R.string.shashinki_mode_hdr_help),
+    HDR(R.string.shashinki_hdr_plus, R.string.shashinki_mode_hdr_note),
 
     /** Open Camera's noise reduction: a burst joined. */
-    NIGHT(R.string.shashinki_night, R.string.shashinki_mode_night_note, R.string.shashinki_mode_night_help),
-    VIDEO(R.string.shashinki_video, R.string.shashinki_mode_video_note, R.string.shashinki_mode_video_help),
-    CODE(R.string.shashinki_code, R.string.shashinki_mode_code_note, R.string.shashinki_mode_code_help),
+    NIGHT(R.string.shashinki_night, R.string.shashinki_mode_night_note),
+    VIDEO(R.string.shashinki_video, R.string.shashinki_mode_video_note),
+    CODE(R.string.shashinki_code, R.string.shashinki_mode_code_note),
     ;
 
     /** The photo mode Open Camera is put in; a plain photo for video and for reading codes. */
