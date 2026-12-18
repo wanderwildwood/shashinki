@@ -99,8 +99,8 @@ object CameraLayer {
         /** The camera could not be opened — on a Kompakt, most often the side switch. */
         val failed: Boolean = false,
         /**
-         * Open Camera's photo mode: standard, DRO (shown as Brighten shadows), HDR (shown as Bright sky) or noise
-         * reduction (shown as Low light).
+         * Open Camera's photo mode: standard, DRO (shown as Shadows), HDR (shown as HDR) or noise
+         * reduction (shown as Night).
          */
         val mode: MyApplicationInterface.PhotoMode = MyApplicationInterface.PhotoMode.Standard,
         /** One-shot HDR: Open Camera's DRO, which brightens the shadows of a single frame. */
@@ -109,8 +109,8 @@ object CameraLayer {
         val canHdr: Boolean = false,
         val canNight: Boolean = false,
         /**
-         * Megapixels the photo will have in Low light, which joins a burst and so cannot use
-         * the biggest sizes; 0 when Low light is not on.
+         * Megapixels the photo will have in Night, which joins a burst and so cannot use
+         * the biggest sizes; 0 when Night is not on.
          */
         val nightMp: Int = 0,
         /** The camera has not been allowed, and the question has been answered no. */
@@ -156,7 +156,7 @@ object CameraLayer {
 
     /**
      * True from the moment a photo starts until Open Camera has its frames. Only said for the
-     * modes that take several frames (Bright sky and Low light); a one-frame photo is over before the
+     * modes that take several frames (HDR and Night); a one-frame photo is over before the
      * words would be drawn.
      */
     internal var capturing by mutableStateOf(false)
@@ -224,7 +224,7 @@ object CameraLayer {
         val videoNames: Map<String, String>,
         val currentVideo: String?,
         val steady: Boolean,
-        /** The largest picture Low light can take, in megapixels. */
+        /** The largest picture Night can take, in megapixels. */
         val nightMaxMp: Int,
     )
 
@@ -249,7 +249,7 @@ object CameraLayer {
     }
 
     /**
-     * The largest picture Low light can take, in megapixels: it joins a burst, which the camera
+     * The largest picture Night can take, in megapixels: it joins a burst, which the camera
      * gives only at smaller sizes. 0 when it is no smaller than the largest picture (nothing
      * worth saying) or the camera is not open.
      */
@@ -516,7 +516,7 @@ object CameraLayer {
 
     /**
      * True while a photo is being taken or the self-timer counts down: opening settings then
-     * would close the camera and lose the photo (a Bright sky or Low light burst takes a second or so).
+     * would close the camera and lose the photo (a HDR or Night burst takes a second or so).
      */
     internal fun busy(activity: MainActivity): Boolean =
         capturing || activity.preview?.isTakingPhotoOrOnTimer == true

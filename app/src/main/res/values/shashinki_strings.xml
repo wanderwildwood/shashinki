@@ -8,14 +8,13 @@
     <string name="shashinki_video">Video</string>
     <string name="shashinki_code">Code</string>
     <!-- The modes. One button on the strip names the one in use and opens a list of them all,
-         each with its sentence. The names say what the mode is for rather than what it is called
-         inside a camera: Brighten shadows is Open Camera's "DRO" (one shot, the dark parts
-         brought up), Bright sky is its HDR (three exposures joined), Low light its noise
-         reduction (a burst joined) -->
-    <string name="shashinki_hdr">Brighten shadows</string>
-    <string name="shashinki_hdr_plus">Bright sky (HDR)</string>
-    <string name="shashinki_night">Low light</string>
-    <!-- The strip while Low light is on. %1$s is "Low light", %2$d the megapixels the picture will have -->
+         each with its sentence. The names are short and the sentence under each does the
+         explaining: Shadows is Open Camera's "DRO" (one shot, the dark parts brought up), HDR
+         its HDR (three exposures joined), Night its noise reduction (a burst joined) -->
+    <string name="shashinki_hdr">Shadows</string>
+    <string name="shashinki_hdr_plus">HDR</string>
+    <string name="shashinki_night">Night</string>
+    <!-- The strip while Night is on. %1$s is "Night", %2$d the megapixels the picture will have -->
     <string name="shashinki_night_size">%1$s · %2$d MP</string>
     <!-- The title of the list of modes -->
     <string name="shashinki_mode">Mode</string>
@@ -28,7 +27,7 @@
     <string name="shashinki_mode_night_note">Several shots joined, for less grain in dim light. Hold still.</string>
     <string name="shashinki_mode_video_note">Films with sound until you press again.</string>
     <string name="shashinki_mode_code_note">Reads a QR code or barcode held in front of the lens.</string>
-    <!-- Added to the Low light sentence. %1$d is megapixels -->
+    <!-- Added to the Night sentence. %1$d is megapixels -->
     <string name="shashinki_mode_night_size">Pictures are up to %1$d MP.</string>
     <!-- The help page in settings: a short paragraph for each mode -->
     <string name="shashinki_modes_help">What the modes do</string>
@@ -41,7 +40,7 @@
     <string name="shashinki_mode_code_help">Reads QR codes and barcodes. Hold one in front of the lens and what it says opens on its own screen. Codes are read only in this mode, so an ordinary photo never finds one by mistake.</string>
     <!-- Shown beside the mode while a video is being recorded -->
     <string name="shashinki_recording">Recording</string>
-    <!-- Shown while Bright sky or Low light takes its frames -->
+    <!-- Shown while HDR or Night takes its frames -->
     <string name="shashinki_hold_still">Hold still</string>
     <!-- Shown while the self-timer counts down -->
     <string name="shashinki_timer_running">Timer on</string>
@@ -75,7 +74,7 @@
     <string name="shashinki_picture_size">Picture size</string>
     <string name="shashinki_video_size">Video size</string>
     <!-- Under Picture size. %1$d is megapixels -->
-    <string name="shashinki_night_size_note">Low light takes smaller pictures, up to %1$d MP, whatever is chosen here.</string>
+    <string name="shashinki_night_size_note">Night takes smaller pictures, up to %1$d MP, whatever is chosen here.</string>
     <!-- JPEG quality. %1$s is a number from 85 to 100 -->
     <string name="shashinki_quality">Picture quality</string>
     <string name="shashinki_quality_value">%1$s of 100</string>

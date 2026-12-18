@@ -22,12 +22,12 @@ sixteen grays, a slow redraw, and is read outdoors as often as indoors. It is
   In settings the same button can instead open all your pictures in Pictures, newest first,
   or the newest picture in a folder you pick, such as Screenshots.
 - **One Mode button**, which names the mode in use and opens a list of them all, each with a
-  sentence saying what it does: Photo, Brighten shadows, Bright sky (HDR), Low light, Video and
-  Code. Brighten shadows brings up the dark parts of a single shot (Open Camera's DRO), so it is
-  as quick as a plain photo and fine handheld. Bright sky joins three exposures so a bright sky
-  keeps its detail. Low light joins several quick frames, for less grain in the dark, and says
+  sentence saying what it does: Photo, Shadows, HDR, Night, Video and
+  Code. Shadows brings up the dark parts of a single shot (Open Camera's DRO), so it is
+  as quick as a plain photo and fine handheld. HDR joins three exposures so a bright sky
+  keeps its detail. Night joins several quick frames, for less grain in the dark, and says
   how many megapixels the picture will have, since the camera only does that at smaller sizes.
-  All are Open Camera's own. Bright sky and Low light say "Hold still" while they take their
+  All are Open Camera's own. HDR and Night say "Hold still" while they take their
   frames. Settings has a page, "What the modes do", with a little more on each.
 - **Flash** cycles through automatic, off and on in place, as Mudita's own camera does. On is
   a steady light, lit from the moment it is chosen, so the picture can be framed by it.

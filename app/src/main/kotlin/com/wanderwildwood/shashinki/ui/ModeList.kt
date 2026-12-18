@@ -27,7 +27,7 @@ import net.sourceforge.opencamera.R
  * goes back to the viewfinder. The rows are kept short enough that all of them are on one
  * page of a Kompakt.
  *
- * [nightMaxMp] is the largest picture Low light can take, 0 when that is not known or no
+ * [nightMaxMp] is the largest picture Night can take, 0 when that is not known or no
  * smaller than any other picture.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -74,7 +74,7 @@ internal fun ModeList(
     }
 }
 
-/** The sentence under a mode's name; Low light also says how big its pictures can be. */
+/** The sentence under a mode's name; Night also says how big its pictures can be. */
 @Composable
 private fun modeNote(mode: CameraMode, nightMaxMp: Int): String =
     if (mode == CameraMode.NIGHT && nightMaxMp > 0) {
