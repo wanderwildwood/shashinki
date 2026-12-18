@@ -83,7 +83,7 @@ import kotlinx.coroutines.delay
  *
  * The layout is Mudita's own camera's: the viewfinder above a white bar of three circles —
  * the last picture, the shutter, the flash. Above that bar one line more than Mudita's, to switch
- * between photo and video, to turn on HDR or Night, and to reach the settings.
+ * name the mode in use and open the list of modes, and to reach the settings.
  */
 object CameraLayer {
 
@@ -99,8 +99,8 @@ object CameraLayer {
         /** The camera could not be opened — on a Kompakt, most often the side switch. */
         val failed: Boolean = false,
         /**
-         * Open Camera's photo mode: standard, DRO (shown as HDR), HDR (shown as HDR+) or noise
-         * reduction (shown as Night).
+         * Open Camera's photo mode: standard, DRO (shown as Brighten shadows), HDR (shown as Bright sky) or noise
+         * reduction (shown as Low light).
          */
         val mode: MyApplicationInterface.PhotoMode = MyApplicationInterface.PhotoMode.Standard,
         /** One-shot HDR: Open Camera's DRO, which brightens the shadows of a single frame. */
@@ -109,8 +109,8 @@ object CameraLayer {
         val canHdr: Boolean = false,
         val canNight: Boolean = false,
         /**
-         * Megapixels the photo will have in Night mode, which joins a burst and so cannot use
-         * the biggest sizes; 0 when Night is not on.
+         * Megapixels the photo will have in Low light, which joins a burst and so cannot use
+         * the biggest sizes; 0 when Low light is not on.
          */
         val nightMp: Int = 0,
         /** The camera has not been allowed, and the question has been answered no. */
@@ -156,7 +156,7 @@ object CameraLayer {
 
     /**
      * True from the moment a photo starts until Open Camera has its frames. Only said for the
-     * modes that take several frames (HDR+ and Night); a one-frame photo is over before the
+     * modes that take several frames (Bright sky and Low light); a one-frame photo is over before the
      * words would be drawn.
      */
     internal var capturing by mutableStateOf(false)
@@ -224,7 +224,7 @@ object CameraLayer {
         val videoNames: Map<String, String>,
         val currentVideo: String?,
         val steady: Boolean,
-        /** The largest picture Night mode can take, in megapixels. */
+        /** The largest picture Low light can take, in megapixels. */
         val nightMaxMp: Int,
     )
 
@@ -249,6 +249,19 @@ object CameraLayer {
     }
 
     /**
+     * The largest picture Low light can take, in megapixels: it joins a burst, which the camera
+     * gives only at smaller sizes. 0 when it is no smaller than the largest picture (nothing
+     * worth saying) or the camera is not open.
+     */
+    internal fun nightMaxMp(activity: MainActivity): Int {
+        val preview = activity.preview ?: return 0
+        if (preview.cameraController == null) return 0
+        val sizes = preview.getSupportedPictureSizes(true).orEmpty()
+        return sizes.filter { it.supports_burst }.maxOfOrNull { megapixels(it.width, it.height) }
+            ?.takeIf { it < (sizes.maxOfOrNull { s -> megapixels(s.width, s.height) } ?: 0) } ?: 0
+    }
+
+    /**
      * A full-screen panel is about to cover the viewfinder: note what the settings will want to
      * list, then close the camera. Open, it would go on drawing frames nobody can see.
      */
@@ -265,9 +278,7 @@ object CameraLayer {
                 videoNames = qualities.associateWith { preview.getCamcorderProfileDescriptionShort(it) },
                 currentVideo = handler?.currentVideoQuality,
                 steady = preview.supportsVideoStabilization(),
-                // Only worth saying when Night really is smaller than the largest picture.
-                nightMaxMp = sizes.filter { it.supports_burst }.maxOfOrNull { megapixels(it.width, it.height) }
-                    ?.takeIf { it < (sizes.maxOfOrNull { s -> megapixels(s.width, s.height) } ?: 0) } ?: 0,
+                nightMaxMp = nightMaxMp(activity),
             )
         }
         activity.closeCameraForPanel()
@@ -414,26 +425,20 @@ object CameraLayer {
     }
 
     /**
-     * The HDR press: off → HDR (one shot) → HDR+ (three shots) → off. One shot first, since it
-     * is the one that works handheld; a camera without exposure bracketing goes straight back
-     * to off.
+     * A mode picked from the list. Out of video (or into it) first, as the Photo and Video
+     * words on the strip once did; then the photo mode, when it is not the one already set.
+     * Reading codes goes with a plain photo, so the shutter there is quick.
      */
-    internal fun cycleHdr(activity: MainActivity) {
-        val shot = snapshot
-        val next = when (shot.mode) {
-            MyApplicationInterface.PhotoMode.DRO ->
-                if (shot.canHdr) MyApplicationInterface.PhotoMode.HDR else MyApplicationInterface.PhotoMode.Standard
-            MyApplicationInterface.PhotoMode.HDR -> MyApplicationInterface.PhotoMode.Standard
-            else ->
-                if (shot.canDro) MyApplicationInterface.PhotoMode.DRO else MyApplicationInterface.PhotoMode.HDR
+    internal fun pick(activity: MainActivity, mode: CameraMode) {
+        val preview = activity.preview ?: return
+        if (preview.isVideoRecording || busy(activity)) return
+        codes = mode == CameraMode.CODE
+        if (preview.isVideo != (mode == CameraMode.VIDEO)) activity.clickedSwitchVideo(null)
+        if (mode != CameraMode.VIDEO && activity.applicationInterface.photoMode != mode.photoMode) {
+            choose(activity, mode.photoMode)
+        } else {
+            refresh()
         }
-        choose(activity, next)
-    }
-
-    /** Night on, or back to a plain photo. */
-    internal fun toggle(activity: MainActivity, mode: MyApplicationInterface.PhotoMode) {
-        val now = activity.applicationInterface.photoMode
-        choose(activity, if (now == mode) MyApplicationInterface.PhotoMode.Standard else mode)
     }
 
     /**
@@ -511,7 +516,7 @@ object CameraLayer {
 
     /**
      * True while a photo is being taken or the self-timer counts down: opening settings then
-     * would close the camera and lose the photo (an HDR+ or Night burst takes a second or so).
+     * would close the camera and lose the photo (a Bright sky or Low light burst takes a second or so).
      */
     internal fun busy(activity: MainActivity): Boolean =
         capturing || activity.preview?.isTakingPhotoOrOnTimer == true
@@ -539,6 +544,8 @@ private fun Camera(activity: MainActivity) {
         }
     }
     val shot = CameraLayer.snapshot
+    var modesOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val openModes = { if (!CameraLayer.busy(activity) && !shot.recording) modesOpen = true }
 
     if (settingsOpen) {
         // The camera is closed while this covers it, and opened again, on the settings as they
@@ -577,7 +584,7 @@ private fun Camera(activity: MainActivity) {
     }
     QrWatch(
         activity,
-        enabled = found == null && !shot.video && !shot.failed && (scan || CameraLayer.codes),
+        enabled = found == null && !modesOpen && !shot.video && !shot.failed && (scan || CameraLayer.codes),
         formats = if (scan) formats else QrReader.ALL,
         anywhere = scan,
         onSpotted = { if (!aiming || System.currentTimeMillis() - spottedAt > AIM_SHOWN_MS / 2) spottedAt = System.currentTimeMillis() },
@@ -600,6 +607,27 @@ private fun Camera(activity: MainActivity) {
         }
         BackHandler(onBack = close)
         QrScreen(f, onClose = close)
+        return
+    }
+
+    val current = CameraMode.current(shot.video, CameraLayer.codes, shot.mode)
+    if (modesOpen) {
+        // Over the viewfinder, which stays open underneath: the list is up for a moment, and a
+        // camera closed and opened again around it would make picking a mode a slow thing.
+        val close = { modesOpen = false }
+        BackHandler(onBack = close)
+        Surface(color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxSize()) {
+            ModeList(
+                modes = CameraMode.available(shot.canDro, shot.canHdr, shot.canNight, code = !scan && !photoAsked),
+                current = current,
+                nightMaxMp = remember { CameraLayer.nightMaxMp(activity) },
+                onPick = { mode ->
+                    modesOpen = false
+                    CameraLayer.pick(activity, mode)
+                },
+                onClose = close,
+            )
+        }
         return
     }
 
@@ -690,68 +718,31 @@ private fun Camera(activity: MainActivity) {
                 .background(MaterialTheme.colorScheme.surface)
                 .padding(start = 11.dp),
         ) {
-            val codes = CameraLayer.codes && !shot.video
-            Mode(stringResource(R.string.shashinki_photo), chosen = !shot.video && !codes, enabled = !shot.recording, stone = true) {
-                CameraLayer.codes = false
-                if (shot.video) {
-                    activity.clickedSwitchVideo(null)
-                    CameraLayer.refresh()
-                }
-            }
-            Mode(stringResource(R.string.shashinki_video), chosen = shot.video, enabled = !shot.recording, stone = true) {
-                CameraLayer.codes = false
-                if (!shot.video) {
-                    activity.clickedSwitchVideo(null)
-                    CameraLayer.refresh()
-                }
-            }
-            // Not when another app asked for a photo or a scan: it wants that one thing back.
-            if (!scan && !photoAsked) {
-                Mode(stringResource(R.string.shashinki_code), chosen = codes, enabled = !shot.recording, stone = true) {
-                    CameraLayer.codes = true
-                    if (shot.video) {
-                        activity.clickedSwitchVideo(null)
-                        CameraLayer.refresh()
-                    }
-                }
-            }
-            Spacer(Modifier.weight(1f))
-            // Not while the timer counts down: the room is wanted for saying so on one line.
-            if (!shot.video && !codes && !shot.recording && !shot.onTimer) {
-                if (shot.canDro || shot.canHdr) {
-                    // One word that says which HDR is on: plain when off, bold "HDR" for one
-                    // shot, bold "HDR+" for three.
-                    val three = shot.mode == MyApplicationInterface.PhotoMode.HDR
-                    Mode(
-                        stringResource(if (three) R.string.shashinki_hdr_plus else R.string.shashinki_hdr),
-                        chosen = three || shot.mode == MyApplicationInterface.PhotoMode.DRO,
-                        enabled = !CameraLayer.capturing,
-                        toggle = true,
-                    ) {
-                        CameraLayer.cycleHdr(activity)
-                    }
-                }
-                if (shot.canNight) {
-                    val night = stringResource(R.string.shashinki_night)
-                    Mode(if (shot.nightMp > 0) stringResource(R.string.shashinki_night_size, night, shot.nightMp) else night, chosen = shot.mode == MyApplicationInterface.PhotoMode.NoiseReduction, enabled = !CameraLayer.capturing, toggle = true) {
-                        CameraLayer.toggle(activity, MyApplicationInterface.PhotoMode.NoiseReduction)
-                    }
-                }
-            }
+            // One button that names the mode in use and opens the list of them all. The modes
+            // were words along this strip once: six did not fit, and HDR was reached by
+            // pressing through Shadows.
+            ModeButton(
+                label = if (current == CameraMode.NIGHT && shot.nightMp > 0) {
+                    stringResource(R.string.shashinki_night_size, stringResource(current.title), shot.nightMp)
+                } else {
+                    stringResource(current.title)
+                },
+                description = stringResource(R.string.shashinki_cd_mode, stringResource(current.title)),
+                enabled = !shot.recording && !shot.onTimer && !CameraLayer.capturing,
+                onClick = openModes,
+            )
+            Spacer(Modifier.width(10.dp))
             // Said, not animated: a running clock would repaint this strip every second.
             val status = when {
                 shot.recording -> stringResource(R.string.shashinki_recording)
                 shot.onTimer -> stringResource(R.string.shashinki_timer_running)
-                CameraLayer.capturing && (
-                    shot.mode == MyApplicationInterface.PhotoMode.HDR ||
-                        shot.mode == MyApplicationInterface.PhotoMode.NoiseReduction
-                    ) -> stringResource(R.string.shashinki_hold_still)
+                CameraLayer.capturing && current.severalFrames -> stringResource(R.string.shashinki_hold_still)
                 else -> null
             }
             if (status != null) {
                 TextMMD(text = status, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
-                Spacer(Modifier.width(8.dp))
             }
+            Spacer(Modifier.weight(1f))
             if (!shot.recording) {
                 BarIcon(Icons.Settings, stringResource(R.string.shashinki_cd_settings), enabled = !CameraLayer.capturing && !shot.onTimer, onClick = openSettings)
             }
@@ -806,30 +797,29 @@ private fun Camera(activity: MainActivity) {
     }
 }
 
+/**
+ * The mode in use, in an outline so it reads as something to press, as the house buttons do.
+ * The name is cut short with an ellipsis before it would push the settings button off the strip.
+ */
 @Composable
-private fun Mode(label: String, chosen: Boolean, enabled: Boolean, toggle: Boolean = false, stone: Boolean = false, onClick: () -> Unit) {
-    // Photo and video are one choice, so the chosen one has nothing to do; HDR and Night
-    // are each on or off, so pressing the chosen one turns it off.
-    // [stone]: the chosen one is a black stone with its label in white, as StoneTabs draws a
-    // chosen tab. Bold alone did not say clearly enough which of Photo and Video was on
-    // (t/15807 #22).
+private fun ModeButton(label: String, description: String, enabled: Boolean, onClick: () -> Unit) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .heightIn(min = 48.dp)
-            .widthIn(min = 48.dp)
-            .clickable(enabled = enabled && (toggle || !chosen), onClick = onClick),
+            .widthIn(min = 48.dp, max = 220.dp)
+            .clickable(enabled = enabled, onClickLabel = description, onClick = onClick),
     ) {
         TextMMD(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
-            fontWeight = if (chosen || stone) FontWeight.Bold else null,
-            color = if (stone && chosen) Color.White else Color.Unspecified,
+            fontWeight = FontWeight.Bold,
             modifier = Modifier
-                .then(if (stone && chosen) Modifier.background(Color.Black, RoundedCornerShape(4.dp)) else Modifier)
-                .padding(horizontal = if (stone) 8.dp else 5.dp, vertical = if (stone) 6.dp else 0.dp),
+                .border(2.dp, MaterialTheme.colorScheme.onSurface, RoundedCornerShape(4.dp))
+                .padding(horizontal = 10.dp, vertical = 5.dp),
             maxLines = 1,
             softWrap = false,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

@@ -81,6 +81,7 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
     }
 
     var aboutOpen by remember { mutableStateOf(false) }
+    var helpOpen by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf<Pick?>(null) }
     var folderOpen by remember { mutableStateOf(false) }
     var galleryOpen by remember { mutableStateOf(false) }
@@ -105,6 +106,13 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
     val app = activity.applicationInterface
     val cameraId = app.cameraIdPref
     val physical = app.cameraIdSPhysicalPref
+
+    if (helpOpen) {
+        // Back goes to the settings, not past them to the camera.
+        androidx.activity.compose.BackHandler { helpOpen = false }
+        ModesHelp(nightMaxMp = info?.nightMaxMp ?: 0, onClose = { helpOpen = false })
+        return
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
@@ -145,6 +153,13 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
         PagedColumn(modifier = Modifier.fillMaxSize().padding(padding), contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 12.dp)) {
             item { Spacer(Modifier.height(8.dp)) }
 
+            item {
+                TextMMD(
+                    text = stringResource(R.string.shashinki_modes_help),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { helpOpen = true }.padding(vertical = 14.dp),
+                )
+            }
             item {
                 Setting(
                     title = stringResource(R.string.shashinki_picture_size),
