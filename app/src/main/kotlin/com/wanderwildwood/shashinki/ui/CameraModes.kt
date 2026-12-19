@@ -7,7 +7,7 @@ import net.sourceforge.opencamera.R
  * What the camera can be set to do, as one choice. Open Camera keeps these in three places
  * (photo or video, a photo mode, and this app's own code reading); on the screen they are one
  * list, so that every mode can be seen at once with a sentence about it, and one press picks it
- * (t/15807: one button pressed through Shadows, HDR and off did not say what was there).
+ * (a single button pressed through Shadows, HDR and off did not say what was there).
  */
 enum class CameraMode(
     /** The name, on the strip and in the list. */
