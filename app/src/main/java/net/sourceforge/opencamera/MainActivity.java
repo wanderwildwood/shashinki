@@ -3381,6 +3381,24 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * Asked for while open already: from the lock screen, where the camera then shows over the lock, or
+     * from the launcher, after which it does not. A picture being taken for another app stays its own.
+     */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        String now = getIntent() == null ? null : getIntent().getAction();
+        String asked = intent.getAction();
+        boolean forAnotherApp = MediaStore.ACTION_IMAGE_CAPTURE.equals(now) || MediaStore.ACTION_IMAGE_CAPTURE_SECURE.equals(now) || MediaStore.ACTION_VIDEO_CAPTURE.equals(now);
+        if( forAnotherApp || !( MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA_SECURE.equals(asked) || MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA.equals(asked) || Intent.ACTION_MAIN.equals(asked) ) )
+            return;
+        setIntent(intent);
+        // With settings open over the camera nothing changes now: they never show over the lock.
+        if( !camera_in_background )
+            showWhenLocked(openedFromLockScreen() || PreferenceManager.getDefaultSharedPreferences(this).getBoolean(PreferenceKeys.ShowWhenLockedPreferenceKey, false));
+    }
+
     /** Whether the lock screen's camera shortcut opened this: then it shows over the lock, and the pictures still ask for the unlock. */
     private boolean openedFromLockScreen() {
         String action = getIntent() == null ? null : getIntent().getAction();
