@@ -3264,7 +3264,7 @@ public class MainActivity extends AppCompatActivity {
                 Log.d(TAG, "don't keep screen on");
             this.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         }
-        if( sharedPreferences.getBoolean(PreferenceKeys.ShowWhenLockedPreferenceKey, false) ) {
+        if( sharedPreferences.getBoolean(PreferenceKeys.ShowWhenLockedPreferenceKey, false) || openedFromLockScreen() ) {
             if( MyDebug.LOG )
                 Log.d(TAG, "do show when locked");
             // keep Open Camera on top of screen-lock (will still need to unlock when going to gallery or settings)
@@ -3379,6 +3379,12 @@ public class MainActivity extends AppCompatActivity {
             preview.onResume();
             updateForSettings(false);
         }
+    }
+
+    /** Whether the lock screen's camera shortcut opened this: then it shows over the lock, and the pictures still ask for the unlock. */
+    private boolean openedFromLockScreen() {
+        String action = getIntent() == null ? null : getIntent().getAction();
+        return MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA_SECURE.equals(action) || MediaStore.ACTION_IMAGE_CAPTURE_SECURE.equals(action);
     }
 
     private void showWhenLocked(boolean show) {
