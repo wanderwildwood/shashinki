@@ -252,7 +252,7 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
                     changed()
                 }
             }
-            item {
+            if (DarkMode.ownSwitch(activity)) item {
                 Toggle(
                     title = stringResource(R.string.settings_dark),
                     on = DarkMode.on,
