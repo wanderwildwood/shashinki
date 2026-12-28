@@ -71,7 +71,6 @@ import com.google.zxing.client.result.URIParsedResult
 import com.google.zxing.client.result.WifiParsedResult
 import com.mudita.mmd.components.buttons.OutlinedButtonMMD
 import com.mudita.mmd.components.text.TextMMD
-import com.mudita.mmd.components.top_app_bar.TopAppBarMMD
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
