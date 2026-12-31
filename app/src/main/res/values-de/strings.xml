@@ -1,0 +1,1073 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Lens</string> <!-- shouldn't be translated, unless deemed appropriate e.g. alternative alphabets -->
+    <string name="action_settings">Einstellungen</string>
+    <string name="action_popup">Popup-Einstellungen</string>
+    <string name="intro_ok">OK (Diese Meldung wird nicht mehr angezeigt)</string>
+
+    <string name="on">An</string> <!-- whether a setting is turned on, e.g., "Auto-level: On" -->
+    <string name="off">Aus</string> <!-- whether a setting is turned off, e.g., "Auto-level: Off" -->
+    
+    <string name="choose_save_location">Speicherort wählen:</string>
+    <string name="clear_folder_history">Ordnerverlauf löschen</string>
+    <string name="clear_folder_history_question">Ordnerverlauf löschen?</string>
+    <string name="choose_another_folder">Anderen Ordner wählen</string>
+    <string name="changed_save_location">Speicherort geändert auf:</string>
+    <string name="stopped_recording_video">Videoaufnahme beendet</string>
+    <string name="repeats_to_go">Wiederholungen verbleibend</string> <!--  intentionally starts lower case -->
+    <string name="failed_to_reconnect_camera">Verbindung zur Kamera konnte nicht wiederhergestellt werden</string>
+    <string name="video_may_be_corrupted">Fehler, die Videodatei ist möglicherweise beschädigt</string>
+    <string name="not_supported">wird auf deinem Gerät nicht unterstützt</string> <!--  intentionally starts lower case -->
+    <string name="video_error_unknown">Unbekannter Fehler, Video angehalten</string>
+    <string name="video_error_server_died">Server abgestürzt, Video angehalten</string>
+    <string name="video_max_duration">Maximale Videodauer erreicht</string>
+    <string name="video_max_filesize">Maximale Dateigröße des Videos erreicht</string>
+    <string name="exposure_compensation">Belichtungskorrektur</string>
+    <string name="fps">FPS</string>
+    <string name="focus_distance">Fokusdistanz</string>
+    <string name="infinite">Unendlich</string>
+    <string name="front_camera">Frontkamera</string>
+    <string name="back_camera">Rückkamera</string>
+    <string name="photo">Foto</string>
+    <string name="video">Video</string>
+    <string name="exposure_locked">Belichtung gesperrt</string>
+    <string name="exposure_unlocked">Belichtung entsperrt</string>
+    <string name="cancelled_timer">Timer abgebrochen</string>
+    <string name="cancelled_repeat_mode">Wiederholmodus abgebrochen</string>
+    <string name="started_timer">Timer gestartet</string>
+    <string name="failed_to_save_video">Videodatei konnte nicht gespeichert werden</string>
+    <string name="failed_to_record_video">Video konnte nicht aufgenommen werden</string>
+    <string name="started_recording_video">Videoaufnahme gestartet</string>
+    <string name="sorry">Entschuldigung</string>
+    <string name="failed_to_save_photo">Foto konnte nicht gespeichert werden</string>
+    <string name="failed_to_save_photo_raw">RAW-Foto konnte nicht gespeichert werden</string>
+    <string name="failed_to_auto_stabilise">Automatische Nivellierung fehlgeschlagen</string>
+    <string name="failed_to_start_camera_preview">Kameravorschau konnte nicht gestartet werden</string>
+    <string name="taking_photo">Foto wird aufgenommen</string>
+    <string name="failed_to_take_picture">Foto konnte nicht aufgenommen werden</string>
+    <string name="location_not_available">GPS-Standort nicht verfügbar</string>
+    <string name="photo_deleted">Foto gelöscht</string>
+    <string name="no_gallery_app">Keine Galerie-App verfügbar</string>
+    <string name="screen_is_locked">Bildschirm gesperrt\nwische über den Bildschirm zum Entsperren</string>
+    <string name="unlocked">Entsperrt</string>
+    <string name="auto_stabilise_not_supported">Entschuldigung, automatische Nivellierung wird\nauf diesem Gerät nicht unterstützt</string>
+    <string name="audio_disabled">Audio deaktiviert</string>
+    <string name="max_duration">Maximale Dauer</string>
+    <string name="color_effect">Farbeffekt</string>
+    <string name="scene_mode">Szenenmodus</string>
+    <string name="white_balance">Weißabgleich</string>
+    
+    <string name="angle">Winkel</string>
+    <string name="direction">Richtung</string>
+    <string name="failed_to_open_camera_1">KAMERA KONNTE NICHT GEÖFFNET WERDEN.</string>
+    <string name="failed_to_open_camera_2">KAMERA WIRD MÖGLICHERWEISE</string>
+    <string name="failed_to_open_camera_3">VON EINER ANDEREN APP VERWENDET?</string>
+    <string name="iso">ISO</string>
+    <string name="zoom">Zoom</string>
+    <string name="free_memory">Frei</string>
+    <string name="screen_lock_message_1">[GESPERRT:</string>
+    <string name="screen_lock_message_2">Zum Entsperren wischen]</string>
+    
+    <string name="failed_to_stamp">Info konnte nicht auf das Foto gestempelt werden</string>
+    <string name="metres_abbreviation">m</string> <!-- symbol short for metres -->
+    
+    <string name="preference_category_camera_effects">Kameraeffekte</string>
+    <string name="preference_auto_stabilise">Automatisch nivellieren</string>
+    <string name="preference_auto_stabilise_summary">Bilder werden so gedreht, dass sie automatisch waagerecht sind (nur Fotos) (Fotos dauern länger, und auf Geräten mit zu wenig Speicher kann es fehlschlagen)</string>
+    <string name="preference_color_effect">Farbeffekt anwenden</string>
+    <string name="preference_color_effect_summary">Wendet den gewählten Farbeffekt auf das Foto an</string>
+    <string name="preference_scene_mode">Szenenmodus anwenden</string>
+    <string name="preference_scene_mode_summary">Optimiert das Foto für verschiedene Szenen</string>
+    <string name="preference_white_balance">Weißabgleich einstellen</string>
+    <string name="preference_white_balance_summary">Wähle eine Einstellung, um den Weißabgleich anzupassen</string>
+    <string name="preference_iso">ISO einstellen</string>
+    <string name="preference_iso_summary">Ein höherer Wert bedeutet lichtempfindlicher (funktioniert möglicherweise nicht auf allen Geräten)</string>
+    <string name="preference_exposure">Belichtungskorrektur einstellen</string>
+    <string name="preference_exposure_summary">Auf 0 für die Standard-Belichtungskorrektur setzen</string>
+    <string name="preference_lock_orientation">Ausrichtung von Foto/Video sperren</string>
+    <string name="preference_lock_orientation_summary">Wenn gesetzt, wird die Ausrichtung des Geräts ignoriert, und die Ausrichtung von Foto/Video bezieht sich auf die angegebene Ausrichtung\n%s</string>
+    <string name="preference_face_detection">Gesichtserkennung</string>
+    <string name="preference_face_detection_summary">Gesichtserkennung statt Fokusbereichen verwenden</string>
+
+    <string name="preference_category_camera_controls">Kamerasteuerung</string>
+    <string name="preference_timer">Timer</string>
+    <string name="preference_timer_beep">Timer-Piepton</string>
+    <string name="preference_timer_beep_summary">Piept beim Herunterzählen des Timers oder bei der Verzögerung im Wiederholmodus</string>
+    <string name="preference_timer_speak">Sprachlicher Timer-Countdown</string>
+    <string name="preference_timer_speak_summary">Zählt den Countdown für Timer oder Wiederholungsverzögerung vor (ab 60 Sekunden)</string>
+    <string name="preference_burst_mode">Wiederholen</string> <!-- preference is called "burst" for historical reasons, but is more of a repeat mode; also used in popup menu, so shouldn't be too long a string -->
+    <string name="preference_burst_interval">Intervall im Wiederholmodus</string>
+    <string name="preference_screen_camera_controls_more">Weitere Kamerasteuerungen…</string>
+    <string name="preference_touch_capture">Antippen zum Aufnehmen</string>
+    <string name="preference_touch_capture_summary">Foto aufnehmen oder Video starten, indem du die Vorschau berührst oder doppelt antippst\n%s</string>
+    <string name="preference_pause_preview">Nach Fotoaufnahme pausieren</string>
+    <string name="preference_pause_preview_summary">Bildschirm nach einem Foto anhalten, mit Option zum Teilen oder Löschen des Fotos</string>
+    <string name="preference_shutter_sound">Verschlusston</string>
+    <string name="preference_shutter_sound_summary">Einen Ton beim Fotografieren abspielen</string>
+    <string name="preference_volume_keys">Lautstärketasten</string>
+    <string name="preference_audio_control">Audio-Steuerungsoptionen</string>
+    <!-- preference_audio_control_summary defined below -->
+    <string name="preference_audio_noise_control_sensitivity">Empfindlichkeit der Audio-Steuerung</string>
+    <string name="preference_audio_noise_control_sensitivity_summary">Geräuschpegel-Empfindlichkeit für die Audio-Option (laute Geräusche)\n%s</string>
+    <string name="preference_save_location">Speicherort</string>
+    <string name="preference_save_location_summary">Ordner zum Speichern der Foto- und Videodateien</string>
+    <string name="preference_using_saf_summary">Ob Storage Access Framework zum Speichern von Fotos und Videos verwendet wird. Dies sollte aktiviert sein, um auf externe SD-Karten speichern zu können. Unter Android 10+ muss diese Option aktiviert sein, wenn du in einen Ordner außerhalb von DCIM speichern möchtest.</string>
+    <string name="preference_save_photo_prefix">Präfix für Fotos</string>
+    <string name="preference_save_photo_prefix_summary">Das Präfix für die Dateinamen von Fotos</string>
+    <string name="preference_save_video_prefix">Präfix für Videos</string>
+    <string name="preference_save_video_prefix_summary">Das Präfix für die Dateinamen von Videos</string>
+    <string name="preference_save_zulu_time">Zeitformat für Dateiname</string>
+    <string name="preference_save_include_milliseconds">Millisekunden im Dateinamen verwenden</string>
+    <string name="preference_save_include_milliseconds_summary">Wenn aktiviert, enthalten Dateinamen Millisekunden</string>
+    <string name="preference_show_when_locked">Kamera anzeigen, wenn gesperrt</string>
+    <string name="preference_show_when_locked_summary">Wenn aktiviert, zeigt Lens die Kamera weiterhin über jedem Sperrbildschirm an (du musst trotzdem entsperren, um auf Einstellungen, Galerie usw. zuzugreifen)</string>
+    <string name="preference_startup_focus">Autofokus beim Start</string>
+    <string name="preference_startup_focus_summary">Ob beim Start von Lens automatisch fokussiert wird. Wenn das Blitzlicht beim Start angeht, deaktiviere diese Option</string>
+    <string name="preference_lock_video">Bildschirm beim Aufnehmen von Videos sperren</string>
+    <string name="preference_lock_video_summary">Beim Aufnehmen von Videos wird die Oberfläche gesperrt, um versehentliches Beenden der Aufnahme zu verhindern. Wische über den Bildschirm zum Entsperren. Beachte, dass die Videoaufnahme immer stoppt, wenn die App in den Hintergrund geht oder der Bildschirm ausgeschaltet wird.</string>
+    <string name="preference_rotate_preview">Vorschau drehen</string>
+    <string name="preference_rotate_preview_summary">Option zum Drehen der Vorschau (hat keine Auswirkung auf die resultierenden Fotos/Videos)\n%s</string>
+    <string name="preference_screen_gui">Bildschirm-Oberfläche…</string>
+    <string name="preference_preview_size">Vorschaugröße</string>
+    <string name="preference_ui_placement">Position der Oberfläche</string>
+    <string name="preference_immersive_mode">Immersiver Modus</string>
+    <string name="preference_show_zoom">Zoom anzeigen</string>
+    <string name="preference_show_zoom_summary">Aktuellen Kamerazoom auf dem Bildschirm anzeigen (wenn hineingezoomt)</string>
+    <string name="preference_show_zoom_slider_controls">Zoom-Regler anzeigen</string>
+    <string name="preference_show_zoom_slider_controls_summary">Den Regler zur Zoomsteuerung anzeigen</string>
+    <string name="preference_show_iso">ISO anzeigen</string>
+    <string name="preference_show_iso_summary">Aktuellen ISO-Wert anzeigen. (Erfordert Camera2-API.)</string>
+    <string name="preference_free_memory">Freien Speicher anzeigen</string>
+    <string name="preference_free_memory_summary">Verbleibenden Gerätespeicher auf dem Bildschirm anzeigen</string>
+    <string name="preference_show_angle">Winkel anzeigen</string>
+    <string name="preference_show_angle_summary">Aktuellen Neigungswinkel des Geräts auf dem Bildschirm anzeigen</string>
+    <string name="preference_show_angle_line">Winkellinie anzeigen</string>
+    <string name="preference_show_angle_line_summary">Horizontale Nivellierlinie anzeigen</string>
+    <string name="preference_angle_highlight_color">Hervorhebungsfarbe für Winkel/Höhe</string>
+    <string name="preference_angle_highlight_color_summary">Hervorhebungsfarbe, wenn die Kamera fast waagerecht ist\n%s</string>
+    <string name="preference_show_geo_direction">Kompassrichtung anzeigen</string>
+    <string name="preference_show_geo_direction_summary">Kompassrichtung des Geräts auf dem Bildschirm anzeigen</string>
+    <string name="preference_show_time">Uhrzeit anzeigen</string>
+    <string name="preference_show_time_summary">Aktuelle Uhrzeit auf dem Bildschirm anzeigen</string>
+    <string name="preference_show_battery">Akku anzeigen</string>
+    <string name="preference_show_battery_summary">Aktuellen Akkustand auf dem Bildschirm anzeigen</string>
+    <string name="preference_grid">Raster anzeigen</string>
+    <string name="grid">Raster</string> <!-- short form of Show a grid -->
+    <string name="preference_crop_guide">Zuschneidehilfe anzeigen</string>
+    <string name="preference_crop_guide_summary">Eine Zuschneidehilfe zeigt ein Rechteck, das veranschaulicht, wie das angegebene Seitenverhältnis aussieht – nützlich, wenn du das Foto/Video später auf ein anderes Seitenverhältnis zuschneiden möchtest. Erfordert den WYSIWYG-Fotomodus oder den Videomodus.\n%s</string>
+    <string name="preference_show_toasts">Bildschirmmeldungen anzeigen</string>
+    <string name="preference_show_toasts_summary">Ob kurze Bildschirminformationen angezeigt werden</string>
+    <string name="preference_thumbnail_animation">Vorschaubild-Animation anzeigen</string>
+    <string name="preference_thumbnail_animation_summary">Bewegte Vorschaubild-Animation beim Fotografieren anzeigen</string>
+    <string name="preference_take_photo_border">Rahmen beim Fotografieren anzeigen</string>
+    <string name="preference_take_photo_border_summary">Einen Rahmen auf dem Display anzeigen, um die Fotoaufnahme anzukündigen</string>
+    <string name="preference_keep_display_on">Display eingeschaltet lassen</string>
+    <string name="preference_keep_display_on_summary">Wenn aktiviert, schaltet sich der Bildschirm nicht aus, solange die Hauptoberfläche von Lens aktiv ist</string>
+    <string name="preference_max_brightness">Maximale Helligkeit erzwingen</string>
+    <string name="preference_max_brightness_summary">Bildschirm auf maximale Helligkeit erzwingen statt Gerätestandard</string>
+    
+    <string name="preference_category_camera_quality">Foto- und Videoeinstellungen</string>
+    <string name="preference_screen_photo_settings">Fotoeinstellungen…</string>
+    <string name="preference_screen_video_settings">Videoeinstellungen…</string>
+    <string name="preference_screen_location_settings">Standorteinstellungen…</string>
+    <string name="preference_resolution">Kameraauflösung</string>
+    <string name="preference_quality">Bildqualität</string>
+    <string name="preference_quality_summary">Bildqualität gespeicherter JPEG- oder WebP-Fotos einstellen (Standardwert ist 90%%). Hat keine Wirkung für das PNG-Format.\n%s</string> <!-- '%' is encoded as '%%' - a single % can crash devices, and this isn't picked up by Android Lint! -->
+    <string name="preference_raw">RAW</string>
+    <string name="preference_location">Standortdaten speichern (Geotagging)</string>
+    <string name="preference_location_summary">GPS-Standortdaten in den Fotos/Videos speichern</string>
+    <string name="preference_gps_direction">Kompassrichtung speichern</string>
+    <string name="preference_gps_direction_summary">GPS-Kompassrichtung in den Fotos speichern, nur für Nicht-RAW-Bilder (JPEG usw.)</string>
+    <string name="preference_require_location">Standortdaten voraussetzen</string>
+    <string name="preference_require_location_summary">Wenn Standortdaten aktiviert sind, nur Foto/Video aufnehmen, wenn Standortdaten verfügbar sind</string>
+    <string name="preference_stamp">Fotos stempeln</string>
+    <string name="preference_stamp_summary">Fotos mit Datum und Uhrzeit stempeln; und auch mit GPS-Infos, wenn Standort-/Richtungsdaten aktiviert sind\n%s</string>
+    <string name="preference_stamp_dateformat">Datumsstempelformat</string>
+    <string name="preference_stamp_timeformat">Zeitstempelformat</string>
+    <string name="preference_stamp_gpsformat">GPS-Stempelformat</string>
+    <string name="preference_textstamp">Eigener Text</string>
+    <string name="preference_textstamp_summary">Fotos mit einem eigenen Text stempeln</string>
+    <string name="preference_stamp_fontsize">Schriftgröße</string>
+    <string name="preference_stamp_fontsize_summary">Schriftgröße beim Stempeln von Text auf Fotos\n%s</string>
+    <string name="preference_stamp_font_color">Schriftfarbe</string>
+    <string name="preference_stamp_font_color_summary">Schriftfarbe beim Stempeln von Text auf Fotos\n%s</string>
+    <string name="preference_stamp_style">Textstil</string>
+    <string name="preference_stamp_style_summary">Stil beim Stempeln von Text auf Fotos\n%s</string>
+    <string name="preference_background_photo_saving">Hintergrund-Thread verwenden</string>
+    <string name="preference_background_photo_saving_summary">Ob Fotos in einem Hintergrund-Thread gespeichert werden (für schnellere Bedienung)</string>
+    <string name="video_quality">Videoauflösung</string>
+    <string name="preference_force_video_4k">4K-UHD-Video erzwingen (funktioniert nur auf einigen Geräten)</string>
+    <string name="preference_force_video_4k_summary">3840x2160-Auflösung für Videoaufnahmen mit der Rückkamera aktivieren – diese Option ist ein Hack, der auf Geräten mit 4K-Kameras, die die Option Drittanbieter-Kamera-Apps nicht anbieten, 4K ermöglichen kann. Das ist nicht garantiert, bitte vor der Nutzung testen.</string>
+    <string name="preference_video_stabilization">Digitale Video-Stabilisierung aktivieren</string>
+    <string name="preference_video_stabilization_summary">Die Video-Stabilisierung reduziert das Wackeln durch Kamerabewegung sowohl in der Vorschau als auch in aufgenommenen Videos. Dies ist möglicherweise unnötig, wenn dein Gerät optische Bildstabilisierung (OIS) unterstützt.</string>
+    <string name="preference_video_bitrate">Video-Bitrate (ca.)</string>
+    <string name="preference_video_bitrate_summary">Ungefähre Bitrate von Videos einstellen (höher bedeutet bessere Qualität, benötigt aber mehr Speicherplatz; kann die Videoaufnahme fehlschlagen lassen, wenn die Bitrate nicht unterstützt wird)\n%s</string>
+    <string name="preference_video_fps">Video-Bildrate (ca.)</string>
+    <string name="preference_video_fps_summary">Bildrate (FPS) von Videos einstellen (kann ungefähr sein, nicht garantiert erreicht werden, und kann die Videoaufnahme fehlschlagen lassen, wenn die Bildrate nicht unterstützt wird). Bitte prüfe die resultierenden Videos, um die tatsächlich verwendete Bildrate zu ermitteln. Beachte, dass diese Einstellung bei Zeitlupenvideos ignoriert wird.\n%s</string>
+    <string name="preference_video_max_duration">Maximale Videodauer</string>
+    <string name="preference_video_max_duration_summary">Die Videoaufnahme stoppt nach der angegebenen Dauer\n%s</string>
+    <string name="preference_video_restart">Video nach maximaler Dauer neu starten</string>
+    <string name="preference_video_restart_summary">Wenn das Video nach Erreichen der maximalen Dauer (falls festgelegt) gestoppt hat, startet diese Option das Video bis zur angegebenen Anzahl neu\n%s</string>
+    <string name="preference_video_max_filesize">Maximale Dateigröße des Videos</string>
+    <string name="preference_video_max_filesize_summary">Die Videoaufnahme stoppt und/oder startet neu (siehe Option unten), wenn die (ungefähre) maximale Dateigröße erreicht ist. Beachte, dass viele Android-Geräte eine maximale Dateigröße für Videos haben (typischerweise etwa 2 GB oder 4 GB), aber diese Option erlaubt das Einstellen eines bestimmten Werts. Beachte, dass diese Option das eingebaute Maximum eines Geräts nicht erhöhen kann.\n%s</string>
+    <string name="preference_video_restart_max_filesize">Bei maximaler Dateigröße neu starten</string>
+    <string name="preference_video_restart_max_filesize_summary">Ob automatisch neu gestartet wird, wenn die maximale Dateigröße erreicht ist (entweder die Standarddateigröße des Geräts oder die vom Benutzer festgelegte)</string>
+    <string name="preference_record_audio">Audio aufnehmen</string>
+    <string name="preference_record_audio_summary">Audio bei der Videoaufnahme aufnehmen</string>
+    <string name="preference_record_audio_src">Audioquelle</string>
+    <string name="preference_record_audio_src_summary">Mikrofon zur Audioaufnahme verwenden. Beachte, dass das genaue Verhalten der Optionen davon abhängt, wie die Option auf deinem Gerät umgesetzt ist.\n%s</string>
+    <string name="preference_record_audio_channels">Audiokanäle</string>
+    <string name="preference_record_audio_channels_summary">Mono oder Stereo für die Audioaufnahme angeben (Stereo wird nur auf einigen Geräten unterstützt)\n%s</string>
+    <string name="preference_video_flash">Blitz während der Videoaufnahme</string>
+    <string name="preference_video_flash_summary">Wenn aktiviert, schaltet sich der Blitz während der Videoaufnahme ein/aus (kann dazu dienen, aus der Entfernung zu erkennen, dass die Kamera noch aufnimmt)</string>
+    
+    <string name="preference_category_online">Verschiedenes</string>
+    <string name="preference_online_help">Online-Hilfe</string>
+    <string name="preference_online_help_summary">Die Open-Camera-Website in deinem Browser öffnen</string>
+    <string name="preference_use_camera2">Camera2-API verwenden</string>
+    <string name="preference_use_camera2_summary">Aktiviert Zusatzfunktionen wie Manuellmodi für Belichtung, Fokus, Weißabgleich sowie RAW (wenn vom Gerät unterstützt), funktioniert aber möglicherweise nicht auf allen Geräten ordnungsgemäß (verursacht einen Neustart)</string>
+    <string name="preference_about">Über</string>
+    <string name="preference_about_summary">App- und Debug-Informationen</string>
+    <string name="preference_reset">Einstellungen zurücksetzen</string>
+    <string name="preference_reset_summary">Alle Lens-Einstellungen auf Standard zurücksetzen</string>
+    <string name="preference_reset_question">Möchtest du wirklich alle Lens-Einstellungen auf Standard zurücksetzen?</string>
+
+    <string name="about_available">Verfügbar</string>
+    <string name="about_not_available">Nicht verfügbar</string>
+    <string name="about_copy_to_clipboard">In die Zwischenablage kopieren</string>
+    
+    <string name="take_photo">Foto aufnehmen</string>
+    <string name="gallery">Galerie</string>
+    <string name="exposure">Belichtung</string>
+    <string name="exposure_lock">Belichtung sperren</string>
+    <string name="focus_mode">Fokusmodus</string>
+    <string name="flash_mode">Blitzmodus</string>
+    <string name="switch_to_front_camera">Zur Frontkamera wechseln</string>
+    <string name="switch_to_back_camera">Zur Rückkamera wechseln</string>
+    <string name="switch_to_video">Zum Videomodus wechseln</string>
+    <string name="switch_to_photo">Zum Fotomodus wechseln</string>
+    <string name="trash">Letztes Bild löschen</string>
+    <string name="share">Foto teilen</string>
+    
+    <string name="parent_folder">Übergeordneter Ordner</string>
+    <string name="new_folder">Neuer Ordner</string>
+    <string name="cant_write_folder">Kann nicht in diesen Ordner schreiben</string>
+    <string name="cant_access_folder">Kann nicht auf diesen Ordner zugreifen</string>
+    <string name="enter_new_folder">Namen des neuen Ordners eingeben</string>
+    <string name="failed_create_folder">Ordner konnte nicht erstellt werden</string>
+    <string name="folder_exists">Ordner existiert bereits</string>
+
+    <string name="saf_select_save_location">Speicherort auswählen</string>
+    <string name="saf_cancelled">Storage Access Framework abgebrochen</string>
+    <string name="saf_permission_failed">Kann nicht in diesen Ordner speichern</string>
+
+    <!-- the permission names such as Microphone should match what Android calls them in the App permission settings -->
+    <string name="permission_record_audio_not_available">Mikrofonberechtigung nicht verfügbar</string>
+    <string name="permission_location_not_available">Standortberechtigung nicht verfügbar</string>
+
+    <string name="start_video">Videoaufnahme starten</string>
+    <string name="stop_video">Videoaufnahme beenden</string>
+
+    <string name="max_filesize">Maximale Dateigröße</string>
+    <string name="mb_abbreviation">MB</string> <!-- symbol short for megabytes -->
+    <string name="gb_abbreviation">GB</string> <!-- symbol short for gigabytes -->
+
+    <string name="audio_control_start">Audiolauschen starten</string>
+    <string name="audio_control_stop">Audiolauschen beenden</string>
+    <string name="speech_recognizer_started">Sag „cheese“</string> <!-- note that cheese shouldn't be translated, as we listen for this no matter what language is being used -->
+    <string name="audio_listener_started">Mach ein lautes Geräusch</string>
+
+    <string name="auto_stabilise_info">Das automatische Nivellieren dreht Fotos automatisch so, dass sie waagerecht erscheinen.\n\nBeachte, dass die Bilder dadurch etwas geringer aufgelöst sind (wegen der nötigen Drehung und Zuschneidung).</string>
+    <string name="raw_info">DNG-Dateien enthalten die vollständigen unkomprimierten und unverarbeiteten Informationen deiner Kamera.\n\nBeachte, dass einige Galerie-Apps DNG-Dateien nicht erkennen. DNG-Bilder können mit speziellen Bildeditoren verwendet werden.\n\nBeachte, dass verschiedene Verarbeitungsoptionen wie „Fotos stempeln“ und „Automatisch nivellieren“ nur auf Nicht-DNG-Bilder (JPEG usw.) angewendet werden, nicht auf DNG-Bilder.</string>
+    <string name="hdr_info">Der HDR-Modus ist nützlich für Aufnahmen mit starken Helligkeitsunterschieden. Er funktioniert, indem mehrere Aufnahmen mit unterschiedlicher Belichtung gemacht und zu einem Endbild kombiniert werden.\n\nBeachte, dass HDR für Szenen mit schneller Bewegung ungeeignet ist und zu weniger genauer Farbwiedergabe führen kann.\n\nFotos im HDR-Modus dauern länger.</string>
+
+    <string name="dont_show_again">Nicht mehr anzeigen</string>
+
+    <string name="photo_mode">Fotomodus</string>
+    <string name="photo_mode_standard">Std</string> <!-- keep short, as this shows in the popup menu -->
+    <string name="photo_mode_standard_full">Standard</string>
+    <string name="photo_mode_hdr">HDR</string> <!-- keep short, as this shows in the popup menu -->
+    <string name="photo_mode_expo_bracketing">Expo {}</string> <!-- keep short, as this shows in the popup menu -->
+    <string name="photo_mode_expo_bracketing_full">Belichtungsreihe</string>
+    <string name="photo_mode_fast_burst_full">Schnelle Serie</string>
+    <string name="photo_mode_noise_reduction">NR</string> <!-- keep short, as this shows in the popup menu; probably shouldn't be translated? -->
+    <string name="photo_mode_noise_reduction_full">Rauschunterdrückung</string>
+    <string name="preference_category_stamp">Fotostempel</string>
+    <string name="preference_hdr_save_expo">Alle Bilder für HDR-Modus speichern</string>
+    <string name="preference_hdr_save_expo_summary">Wenn aktiviert, werden im HDR-Fotomodus zusätzlich zur finalen HDR-Aufnahme die drei Basis-Belichtungsbilder gespeichert. Beachte, dass das Speichern dadurch langsamer wird, besonders wenn Optionen wie „Fotos stempeln“ oder automatisches Nivellieren verwendet werden.</string>
+
+    <string name="no_permission">BERECHTIGUNGEN NICHT VERFÜGBAR</string>
+    <string name="permission_rationale_title">Berechtigung erforderlich</string>
+    <string name="permission_rationale_camera">Die Kameraberechtigung ist erforderlich, um die Kamera zu aktivieren</string>
+    <string name="permission_rationale_storage">Die Lese-/Schreibberechtigung für den Speicher ist erforderlich, um resultierende Dateien wie Fotos oder Videos zu speichern</string>
+    <string name="permission_rationale_record_audio">Die Mikrofonberechtigung ist erforderlich, um Videos mit Ton aufzunehmen und die Optionen der „Audio-Steuerung“ zu nutzen</string>
+    <string name="permission_rationale_location">Die Standortberechtigung ist für Geotagging erforderlich (Speichern von Standortdaten in Fotos und Videos, einschließlich Stempel- und Untertiteloptionen).</string>
+
+    <string name="preference_category_debugging">Debug-Optionen</string>
+    <string name="preference_camera2_fake_flash">Alternative Blitzmethode verwenden</string>
+    <string name="preference_camera2_fake_flash_summary">Aktiviere dies, wenn dein Gerät mit der Camera2-API fehlerhaftes Blitzverhalten zeigt</string>
+
+    <string name="preference_expo_bracketing_n_images">Belichtungsreihe</string>
+    <string name="preference_expo_bracketing_n_images_summary">Anzahl der Bilder für den Belichtungsreihen-Modus\n%s</string>
+    <string name="preference_expo_bracketing_stops">Belichtungsreihen-Stufen</string>
+    <string name="preference_expo_bracketing_stops_summary">Wie viele Stufen für das dunkelste/hellste Bild abgezogen/addiert werden\n%s</string>
+
+    <string name="preference_nr_save">Originalbilder der Rauschunterdrückung</string>
+    <string name="preference_nr_save_summary">Ob Originalbilder im Rauschunterdrückungsmodus gespeichert werden. Beachte, dass das Speichern von Fotos dadurch viel langsamer werden kann.\n%s</string>
+
+    <string name="preference_nr_save_no">Keine Originalbilder speichern</string>
+    <string name="preference_nr_save_single">Einzelnes Originalbild speichern</string>
+    <string name="preference_nr_save_all">Alle Originalbilder speichern (langsam)</string>
+
+    <string name="seconds_abbreviation">s</string> <!-- short for seconds -->
+
+    <string name="video_no_free_space">Nicht genügend freier Speicher für die Videoaufnahme</string>
+    <string name="video_power_critical">Video gestoppt\nAkkustand kritisch niedrig</string>
+    <string name="preference_video_low_power_check">Prüfung bei kritischem Akkustand</string>
+    <string name="preference_video_low_power_check_summary">Videoaufnahme stoppen, wenn der Akkustand kritisch niedrig ist. Das verringert das Risiko beschädigter Videos, wenn dein Gerät wegen Strommangels plötzlich ausgeht.</string>
+
+    <string name="dark">Dunkel</string> <!-- exposure compensation dark -->
+    <string name="bright">Hell</string> <!-- exposure compensation bright -->
+    <string name="exposure_shutter_speed">Verschlusszeit</string>
+
+    <string name="camera_error">Schwerer Kamerafehler</string>
+
+    <string name="preference_camera2_fast_burst">Schnelle HDR-/Expo-Serie aktivieren</string>
+    <string name="preference_camera2_fast_burst_summary">Ermöglicht schnellere Aufnahme der HDR-/Expo-Aufnahmen. Deaktiviere dies, wenn dein Gerät Probleme beim Fotografieren in HDR- oder Expo-Fotomodi hat.</string>
+
+    <string name="camera">Kamera</string>
+    <string name="record_video">Video aufnehmen</string>
+    <string name="selfie">Selfie</string>
+
+    <string name="preference_front_camera_mirror">Frontkamera spiegeln</string>
+    <string name="preference_front_camera_mirror_summary">Ob die resultierenden Fotos bei Verwendung der Frontkamera gespiegelt werden\n%s</string>
+
+    <string name="preference_calibrate_level">Nivellierungswinkel kalibrieren</string>
+    <string name="preference_calibrate_level_summary">Diese Option kalibriert den Beschleunigungssensor deines Geräts, damit automatisches Nivellieren und die Bildschirmoptionen für Nivellierung/Winkel korrekt funktionieren</string>
+    <string name="preference_calibrate_level_dialog">Bitte lege dein Gerät auf eine flache waagerechte Fläche, sodass es waagerecht ist (entweder im Hoch- oder Querformat), und wähle dann Kalibrieren.\n\nDrücke Zurücksetzen, um die Kalibrierung von deinem Gerät zu entfernen.\n\nDrücke die Zurück-Taste zum Abbrechen.</string>
+    <string name="preference_calibrate_level_calibrate">Kalibrieren</string>
+    <string name="preference_calibrate_level_reset">Zurücksetzen</string>
+    <string name="preference_calibrate_level_calibrated">Nivellierung kalibriert</string>
+    <string name="preference_calibrate_level_calibration_reset">Nivellierungskalibrierung zurückgesetzt</string>
+
+    <string name="photo_mode_dro">DRO</string> <!-- keep short, as this shows in the popup menu -->
+
+    <string name="preference_show_pitch_lines">Neigungslinien anzeigen</string>
+    <string name="preference_show_pitch_lines_summary">Horizontale Neigungslinien anzeigen</string>
+    <string name="preference_show_geo_direction_lines">Kompassrichtungslinien anzeigen</string>
+    <string name="preference_show_geo_direction_lines_summary">Kompassrichtungslinien anzeigen</string>
+    <string name="preference_video_subtitle">Video-Untertitel</string>
+    <string name="preference_video_subtitle_summary">Eine Untertiteldatei (.SRT) erstellen, die Datum und Uhrzeit sowie GPS-Infos speichert, wenn Standort-/Richtungsdaten aktiviert sind. (Unter Android 11+ erfordert diese Option, dass Weitere Kamerasteuerung/Storage Access Framework aktiviert ist.)\n%s</string>
+
+    <string name="duration_unlimited">Unbegrenzt</string>
+    <string name="duration_3s">3 Sekunden</string>
+    <string name="duration_5s">5 Sekunden</string>
+    <string name="duration_10s">10 Sekunden</string>
+    <string name="duration_15s">15 Sekunden</string>
+    <string name="duration_30s">30 Sekunden</string>
+    <string name="duration_1m">1 Minute</string>
+    <string name="duration_2m">2 Minuten</string>
+    <string name="duration_3m">3 Minuten</string>
+    <string name="duration_4m">4 Minuten</string>
+    <string name="duration_5m">5 Minuten</string>
+    <string name="duration_6m">6 Minuten</string>
+    <string name="duration_7m">7 Minuten</string>
+    <string name="duration_8m">8 Minuten</string>
+    <string name="duration_9m">9 Minuten</string>
+    <string name="duration_10m">10 Minuten</string>
+    <string name="duration_11m">11 Minuten</string>
+    <string name="duration_12m">12 Minuten</string>
+    <string name="duration_15m">15 Minuten</string>
+    <string name="duration_20m">20 Minuten</string>
+    <string name="duration_25m">25 Minuten</string>
+    <string name="duration_30m">30 Minuten</string>
+    <string name="duration_45m">45 Minuten</string>
+    <string name="duration_1h">1 Stunde</string>
+
+    <string name="preference_show_take_photo">Symbol „Foto aufnehmen“ anzeigen</string>
+    <string name="preference_show_take_photo_summary">Das Symbol zum Fotografieren und Aufnehmen von Videos anzeigen. Abwählen, wenn du lieber anders fotografierst (z. B. wenn dein Gerät eine Hardware-Auslösetaste hat oder du die Lautstärketasten nutzt).</string>
+
+    <string name="video_pause">Video pausiert</string>
+    <string name="video_resume">Video fortgesetzt</string>
+    <string name="pause_video">Videoaufnahme pausieren</string>
+    <string name="resume_video">Videoaufnahme fortsetzen</string>
+
+    <string name="capturing">Aufnahme läuft…</string>
+
+    <string name="audio_listener_failed">Audiolauschen konnte nicht initialisiert werden</string>
+    <string name="failed_to_process_hdr">HDR-Bild konnte nicht erstellt werden</string>
+
+    <string name="white_balance_auto">Auto</string>
+    <string name="white_balance_cloudy">Bewölkt</string>
+    <string name="white_balance_daylight">Tageslicht</string>
+    <string name="white_balance_fluorescent">Leuchtstoff</string>
+    <string name="white_balance_incandescent">Glühlampe</string>
+    <string name="white_balance_shade">Schatten</string>
+    <string name="white_balance_twilight">Dämmerung</string>
+    <string name="white_balance_warm">Warm</string>
+    <string name="white_balance_manual">Manuell</string>
+
+    <string name="scene_mode_action">Aktion</string>
+    <string name="scene_mode_barcode">Barcode</string>
+    <string name="scene_mode_beach">Strand</string>
+    <string name="scene_mode_candlelight">Kerzenlicht</string>
+    <string name="scene_mode_auto">Auto</string>
+    <string name="scene_mode_fireworks">Feuerwerk</string>
+    <string name="scene_mode_landscape">Landschaft</string>
+    <string name="scene_mode_night">Nacht</string>
+    <string name="scene_mode_night_portrait">Nachtporträt</string>
+    <string name="scene_mode_party">Party</string>
+    <string name="scene_mode_portrait">Porträt</string>
+    <string name="scene_mode_snow">Schnee</string>
+    <string name="scene_mode_sports">Sport</string>
+    <string name="scene_mode_steady_photo">Ruhiges Foto</string>
+    <string name="scene_mode_sunset">Sonnenuntergang</string>
+    <string name="scene_mode_theatre">Theater</string>
+
+    <string name="color_effect_aqua">Aqua</string>
+    <string name="color_effect_blackboard">Tafel</string>
+    <string name="color_effect_mono">Mono</string>
+    <string name="color_effect_negative">Negativ</string>
+    <string name="color_effect_none">Keiner</string>
+    <string name="color_effect_posterize">Posterisieren</string>
+    <string name="color_effect_sepia">Sepia</string>
+    <string name="color_effect_solarize">Solarisieren</string>
+    <string name="color_effect_whiteboard">Whiteboard</string>
+
+    <string name="whats_new">Neu:</string>
+
+    <!-- for accessibility, these strings for face detection will typically be spoken, e.g., through Google Talkback -->
+    <string name="face_detected">Gesicht</string>
+    <string name="faces_detected">Gesichter</string>
+    <string name="left_of_screen">links auf dem Bildschirm</string>
+    <string name="right_of_screen">rechts auf dem Bildschirm</string>
+    <string name="top_of_screen">oben auf dem Bildschirm</string>
+    <string name="bottom_of_screen">unten auf dem Bildschirm</string>
+    <string name="centre_of_screen">in der Mitte</string>
+
+    <string name="high_speed">Hohe Geschwindigkeit</string> <!-- in the sense of high speed video frame rates -->
+
+    <string name="preference_video_fps_default">Standard</string>
+
+    <string name="preference_category_exif_tags">Eigene Exif-Tags</string>
+    <string name="preference_exif_artist">Künstler</string>
+    <string name="preference_exif_artist_summary">Text, der in den Bildmetadaten für das Tag „artist“ gespeichert wird, nur für Nicht-RAW-Bilder (JPEG usw.). (Leer lassen für keine.)</string>
+    <string name="preference_exif_copyright">Urheberrecht</string>
+    <string name="preference_exif_copyright_summary">Text, der in den Bildmetadaten für das Tag „copyright“ gespeichert wird, für Nicht-RAW-Bilder (JPEG usw.). (Leer lassen für keine.)</string>
+
+    <string name="processing">Verarbeitung…</string>
+
+    <string name="preference_raw_no">Nein</string>
+    <string name="preference_raw_yes">Standard und DNG (RAW)</string>
+    <string name="preference_raw_only">Nur DNG (RAW)</string>
+
+    <string name="preference_stamp_dateformat_default">Standard</string>
+    <string name="preference_stamp_dateformat_yyyymmdd">yyyy-mm-dd (ISO 8601)</string>
+    <string name="preference_stamp_dateformat_ddmmyyyy">dd.mm.yyyy</string>
+    <string name="preference_stamp_dateformat_mmddyyyy">mm.dd.yyyy</string>
+    <string name="preference_stamp_dateformat_none">Keine</string>
+
+    <string name="preference_fast_burst_n_images">Anzahl der Fotos</string>
+    <string name="preference_fast_burst_n_images_entries_2">2</string>
+    <string name="preference_fast_burst_n_images_entries_3">3</string>
+    <string name="preference_fast_burst_n_images_entries_4">4</string>
+    <string name="preference_fast_burst_n_images_entries_5">5</string>
+    <string name="preference_fast_burst_n_images_entries_6">6</string>
+    <string name="preference_fast_burst_n_images_entries_8">8</string>
+    <string name="preference_fast_burst_n_images_entries_10">10</string>
+    <string name="preference_fast_burst_n_images_entries_12">12</string>
+    <string name="preference_fast_burst_n_images_entries_15">15</string>
+    <string name="preference_fast_burst_n_images_entries_20">20</string>
+
+    <string name="preference_focus_bracketing_n_images">Anzahl der Fotos</string>
+    <string name="preference_focus_bracketing_n_images_entries_2">2</string>
+    <string name="preference_focus_bracketing_n_images_entries_3">3</string>
+    <string name="preference_focus_bracketing_n_images_entries_4">4</string>
+    <string name="preference_focus_bracketing_n_images_entries_5">5</string>
+    <string name="preference_focus_bracketing_n_images_entries_6">6</string>
+    <string name="preference_focus_bracketing_n_images_entries_8">8</string>
+    <string name="preference_focus_bracketing_n_images_entries_10">10</string>
+    <string name="preference_focus_bracketing_n_images_entries_12">12</string>
+    <string name="preference_focus_bracketing_n_images_entries_15">15</string>
+    <string name="preference_focus_bracketing_n_images_entries_20">20</string>
+    <string name="preference_focus_bracketing_n_images_entries_25">25</string>
+    <string name="preference_focus_bracketing_n_images_entries_30">30</string>
+    <string name="preference_focus_bracketing_n_images_entries_40">40</string>
+    <string name="preference_focus_bracketing_n_images_entries_50">50</string>
+    <string name="preference_focus_bracketing_n_images_entries_100">100</string>
+    <string name="preference_focus_bracketing_n_images_entries_150">150</string>
+    <string name="preference_focus_bracketing_n_images_entries_200">200</string>
+
+    <string name="preference_video_capture_rate">Geschwindigkeit</string>
+    <string name="preference_video_capture_rate_normal">Normal</string>
+    <string name="slow_motion_enabled">Zeitlupe aktiviert</string>
+    <string name="slow_motion_disabled">Zeitlupe deaktiviert</string>
+
+    <string name="flash_off">Blitz aus</string>
+    <string name="flash_auto">Blitz automatisch</string>
+    <string name="flash_on">Blitz an</string>
+    <string name="flash_torch">Taschenlampe</string>
+    <string name="flash_red_eye">Rote Augen</string>
+    <string name="flash_frontscreen_auto">Bildschirmblitz automatisch</string>
+    <string name="flash_frontscreen_on">Bildschirmblitz an</string>
+    <string name="flash_frontscreen_torch">Bildschirm-Taschenlampe</string>
+
+    <string name="preference_antibanding">Banding-Unterdrückung</string>
+    <string name="preference_antibanding_summary">Algorithmen gegen Lichtflimmern.\n%s</string>
+    <string name="anti_banding_auto">Auto</string>
+    <string name="anti_banding_50hz">50Hz</string>
+    <string name="anti_banding_60hz">60Hz</string>
+    <string name="anti_banding_off">Aus</string>
+
+    <string name="preference_ghost_image">Geisterbild</string>
+    <string name="preference_ghost_image_summary">Ein Bild über der Vorschau anzeigen, als Hilfe beim Ausrichten.\n%s</string>
+    <string name="preference_ghost_image_off">Aus</string>
+    <string name="preference_ghost_image_last">Letztes aufgenommenes Foto</string>
+    <string name="preference_ghost_image_selected">Ausgewähltes Bild</string>
+
+    <string name="open_files_saf_exception_ghost">Kein Dateidialog auf diesem Gerät gefunden, Geisterbild-Option wird nicht unterstützt</string>
+    <string name="saf_permission_failed_open_image">Dieses Bild kann nicht geöffnet werden</string>
+
+    <string name="preference_camera2_photo_video_recording">Fotos während der Videoaufnahme erlauben</string>
+    <string name="preference_camera2_photo_video_recording_summary">Erlaubt das Fotografieren während der Videoaufnahme. Deaktiviere dies, wenn es Probleme bei der Videoaufnahme mit aktivierter Camera2-API auf deinem Gerät gibt.</string>
+
+    <string name="preference_video_log">Video-Bildprofile</string>
+    <string name="preference_video_log_summary">Standard- oder flaches Bildprofil für den Videomodus einstellen\n%s</string>
+    <string name="preference_video_log_off">Standard</string>
+    <string name="preference_video_log_fine">Log (Fein)</string>
+    <string name="preference_video_log_low">Log (Niedrig)</string>
+    <string name="preference_video_log_medium">Log (Mittel)</string>
+    <string name="preference_video_log_strong">Log (Stark)</string>
+    <string name="preference_video_log_extra_strong">Log (Extra stark)</string>
+    <string name="video_log">Log-Profil</string>
+
+    <string name="preference_record_audio_src_camcorder">Camcorder</string>
+    <string name="preference_record_audio_src_mic">Externes Mikrofon (falls vorhanden)</string>
+    <string name="preference_record_audio_src_default">Standard-Audioquelle</string>
+    <string name="preference_record_audio_src_voice_communication">Für Sprachanrufe optimiert</string>
+    <string name="preference_record_audio_src_voice_recognition">Für Spracherkennung optimiert</string>
+    <string name="preference_record_audio_src_unprocessed">Unverarbeitet</string>
+
+    <string name="preference_video_bitrate_default">Standard</string>
+    <string name="preference_video_bitrate_100000">100kbps</string>
+    <string name="preference_video_bitrate_200000">200kbps</string>
+    <string name="preference_video_bitrate_500000">500kbps</string>
+    <string name="preference_video_bitrate_1000000">1Mbps</string>
+    <string name="preference_video_bitrate_2000000">2Mbps</string>
+    <string name="preference_video_bitrate_3000000">3Mbps</string>
+    <string name="preference_video_bitrate_4000000">4Mbps</string>
+    <string name="preference_video_bitrate_5000000">5Mbps</string>
+    <string name="preference_video_bitrate_6000000">6Mbps</string>
+    <string name="preference_video_bitrate_7000000">7Mbps</string>
+    <string name="preference_video_bitrate_8000000">8Mbps</string>
+    <string name="preference_video_bitrate_9000000">9Mbps</string>
+    <string name="preference_video_bitrate_10000000">10Mbps</string>
+    <string name="preference_video_bitrate_15000000">15Mbps</string>
+    <string name="preference_video_bitrate_20000000">20Mbps</string>
+    <string name="preference_video_bitrate_30000000">30Mbps</string>
+    <string name="preference_video_bitrate_40000000">40Mbps</string>
+    <string name="preference_video_bitrate_50000000">50Mbps</string>
+    <string name="preference_video_bitrate_60000000">60Mbps</string>
+    <string name="preference_video_bitrate_70000000">70Mbps</string>
+    <string name="preference_video_bitrate_80000000">80Mbps</string>
+    <string name="preference_video_bitrate_90000000">90Mbps</string>
+    <string name="preference_video_bitrate_100000000">100Mbps</string>
+    <string name="preference_video_bitrate_150000000">150Mbps</string>
+    <string name="preference_video_bitrate_200000000">200Mbps</string>
+
+    <string name="no_burst">keine Serie</string> <!-- string for burst mode not being supported for a resolution -->
+
+    <string name="preference_show_video_max_amp">Audiopegelanzeige anzeigen</string>
+    <string name="preference_show_video_max_amp_summary">Ob der Audiopegel während der Videoaufnahme auf dem Bildschirm angezeigt wird</string>
+
+    <string name="photo_mode_focus_bracketing">Fokus {}</string> <!-- keep short, as this shows in the popup menu -->
+    <string name="photo_mode_focus_bracketing_full">Fokusreihe</string>
+
+    <string name="focus_bracketing_source_distance">Quellentfernung der Fokusreihe</string>
+    <string name="focus_bracketing_target_distance">Zielentfernung der Fokusreihe</string>
+
+    <string name="focus_bracketing_add_infinity">Unendliche Entfernung hinzufügen</string>
+
+    <string name="magnetic_accuracy_title">Kompassrichtung</string>
+    <string name="magnetic_accuracy_info">Der Kompass deines Geräts muss kalibriert werden, um seine Genauigkeit zu verbessern. Dazu bewegst du dein Gerät in einer Achterbewegung.\n\nAktuelle Genauigkeit:</string>
+
+    <string name="accuracy_unreliable">Unzuverlässig</string>
+    <string name="accuracy_low">Niedrig</string>
+    <string name="accuracy_medium">Mittel</string>
+    <string name="accuracy_high">Hoch</string>
+    <string name="accuracy_unknown">Unbekannt</string>
+
+    <string name="preference_units_distance">Maßeinheit</string>
+    <string name="preference_units_distance_summary">Wird für die GPS-Höhe bei Fotostempel und Video-Untertiteln verwendet\n%s</string>
+    <string name="preference_units_distance_m">Meter</string>
+    <string name="preference_units_distance_ft">Füße</string>
+    <string name="feet_abbreviation">ft</string> <!-- symbol short for feet -->
+
+    <string name="preference_show_whats_new">Dialog „Neu“ anzeigen</string>
+    <string name="preference_show_whats_new_summary">Ob Informationen zu neuen Funktionen und Verbesserungen nach einem App-Update angezeigt werden</string>
+
+    <string name="preference_edge_mode">Kantenmodus-Algorithmus</string>
+    <string name="preference_edge_mode_summary">Algorithmus, den der Kameratreiber zur Kantenverbesserung verwenden soll. Kantenverbesserung erhöht Schärfe und Details im aufgenommenen Bild. (Diese Einstellung wird im NR-Fotomodus ignoriert.)\n%s</string>
+
+    <string name="preference_screen_processing_settings">Verarbeitungseinstellungen…</string>
+
+    <string name="preference_noise_reduction_mode">Rauschunterdrückungs-Algorithmus</string>
+    <string name="preference_noise_reduction_mode_summary">Algorithmus, den der Kameratreiber zur Rauschunterdrückung verwenden soll. Der Rauschunterdrückungs-Algorithmus versucht die Bildqualität zu verbessern, indem er übermäßiges, durch den Aufnahmeprozess hinzugefügtes Rauschen entfernt, besonders bei dunklen Bedingungen. (Beachte, dass dies nicht mit dem NR-Fotomodus zusammenhängt, und diese Einstellung wird im NR-Fotomodus sogar ignoriert.)\n%s</string>
+    <string name="noise_reduction_mode_default">Standard</string>
+    <string name="noise_reduction_mode_off">Aus</string>
+    <string name="noise_reduction_mode_minimal">Minimal</string>
+    <string name="noise_reduction_mode_fast">Schnell</string>
+    <string name="noise_reduction_mode_high_quality">Hohe Qualität</string>
+
+    <string name="preference_focus_assist">Fokusassistent</string>
+    <string name="preference_focus_assist_summary">Ob beim Einstellen der manuellen Fokusdistanz hineingezoomt wird\n%s</string>
+    <string name="preference_focus_assist_off">Aus</string>
+    <string name="preference_focus_assist_2x">2x</string>
+    <string name="preference_focus_assist_4x">4x</string>
+
+    <string name="exposure_compensation_zoom">Belichtungskorrektur erhöhen oder verringern</string>
+
+    <string name="previous">Vorherige</string> <!-- for "ContentDescription" (used for accessibility, e.g., Google Talkback) for "<" button on popup menu -->
+    <string name="next">Nächste</string> <!-- for "ContentDescription" (used for accessibility, e.g., Google Talkback) for ">" button on popup menu -->
+
+    <string name="preference_burst_mode_off">Aus</string>
+    <string name="preference_burst_mode_2x">2x</string>
+    <string name="preference_burst_mode_3x">3x</string>
+    <string name="preference_burst_mode_4x">4x</string>
+    <string name="preference_burst_mode_5x">5x</string>
+    <string name="preference_burst_mode_10x">10x</string>
+    <string name="preference_burst_mode_20x">20x</string>
+    <string name="preference_burst_mode_30x">30x</string>
+    <string name="preference_burst_mode_40x">40x</string>
+    <string name="preference_burst_mode_50x">50x</string>
+    <string name="preference_burst_mode_100x">100x</string>
+    <string name="preference_burst_mode_200x">200x</string>
+    <string name="preference_burst_mode_500x">500x</string>
+    <string name="preference_burst_mode_unlimited">Unbegrenzt</string>
+
+    <string name="preference_burst_interval_no_delay">Keine Verzögerung</string>
+    <string name="preference_burst_interval_0_5s">0.5s</string>
+    <string name="preference_burst_interval_1s">1s</string>
+    <string name="preference_burst_interval_2s">2s</string>
+    <string name="preference_burst_interval_3s">3s</string>
+    <string name="preference_burst_interval_5s">5s</string>
+    <string name="preference_burst_interval_10s">10s</string>
+    <string name="preference_burst_interval_15s">15s</string>
+    <string name="preference_burst_interval_20s">20s</string>
+    <string name="preference_burst_interval_30s">30s</string>
+    <string name="preference_burst_interval_1m">1m</string>
+    <string name="preference_burst_interval_2m">2m</string>
+    <string name="preference_burst_interval_5m">5m</string>
+    <string name="preference_burst_interval_10m">10m</string>
+    <string name="preference_burst_interval_20m">20m</string>
+    <string name="preference_burst_interval_30m">30m</string>
+    <string name="preference_burst_interval_1h">1h</string>
+    <string name="preference_burst_interval_2h">2h</string>
+
+    <string name="preference_video_max_filesize_default">Gerätestandard</string>
+    <string name="preference_video_max_filesize_100mb">100MB</string>
+    <string name="preference_video_max_filesize_200mb">200MB</string>
+    <string name="preference_video_max_filesize_300mb">300MB</string>
+    <string name="preference_video_max_filesize_500mb">500MB</string>
+    <string name="preference_video_max_filesize_1gb">1GB</string>
+    <string name="preference_video_max_filesize_2gb">2GB</string>
+    <string name="preference_video_max_filesize_5gb">5GB</string>
+    <string name="preference_video_max_filesize_9gb">9GB</string>
+
+    <string name="cancelled_focus_bracketing">Fokusreihe abgebrochen</string>
+
+    <string name="preference_crop_guide_none">Keine</string>
+    <string name="preference_crop_guide_1">1 (1:1)</string>
+    <string name="preference_crop_guide_1_25">1.25 (5:4)</string>
+    <string name="preference_crop_guide_1_33">1.33 (4:3)</string>
+    <string name="preference_crop_guide_1_4">1.4 (7:4)</string>
+    <string name="preference_crop_guide_1_5">1.5 (3:2)</string>
+    <string name="preference_crop_guide_1_78">1.78 (16:9)</string>
+    <string name="preference_crop_guide_1_85">1.85 (37:20)</string>
+    <string name="preference_crop_guide_2">2 (2:1)</string>
+    <string name="preference_crop_guide_2_33">2.33 (21:9)</string>
+    <string name="preference_crop_guide_2_35">2.35 (47:20)</string>
+    <string name="preference_crop_guide_2_4">2.4 (12:5)</string>
+    <string name="preference_crop_guide_2_71">2.71 (65:24)</string>
+    <string name="preference_crop_guide_3">3 (3:1)</string>
+
+    <string name="preference_audio_noise_control_sensitivity_3">+3 (hohe Empfindlichkeit)</string>
+    <string name="preference_audio_noise_control_sensitivity_2">+2</string>
+    <string name="preference_audio_noise_control_sensitivity_1">+1</string>
+    <string name="preference_audio_noise_control_sensitivity_0">0 (Standard)</string>
+    <string name="preference_audio_noise_control_sensitivity_m1">-1</string>
+    <string name="preference_audio_noise_control_sensitivity_m2">-2</string>
+    <string name="preference_audio_noise_control_sensitivity_m3">-3 (niedrige Empfindlichkeit)</string>
+
+    <string name="preference_hdr_contrast_enhancement">HDR-Kontrastverstärkung</string>
+    <string name="preference_hdr_contrast_enhancement_summary">Wann ein Kontrastverstärkungs-Algorithmus für HDR verwendet wird. Das kann das Aussehen verbessern, wenn die Szene einen sehr hohen Dynamikumfang hat, und verleiht den Ergebnissen auch einen „HDR-Look“.\n%s</string>
+    <string name="preference_hdr_contrast_enhancement_off">Aus</string>
+    <string name="preference_hdr_contrast_enhancement_smart">Intelligent</string>
+    <string name="preference_hdr_contrast_enhancement_always">Immer</string>
+
+    <string name="preference_video_output_format">Videoformat</string>
+    <string name="preference_video_output_format_summary">Video- und Audiodateiformat und Codecs\n%s</string>
+
+    <string name="preference_video_output_format_default">Standard</string>
+    <string name="preference_video_output_format_mpeg4_h264">MPEG4 H264</string>
+    <string name="preference_video_output_format_mpeg4_hevc">MPEG4 HEVC</string>
+    <string name="preference_video_output_format_3gpp">3GPP</string>
+    <string name="preference_video_output_format_webm">WebM (Audio nicht unterstützt)</string>
+
+    <string name="preference_screen_settings_manager">Einstellungsverwaltung</string>
+
+    <string name="preference_save_settings">Einstellungen speichern</string>
+    <string name="preference_save_settings_summary">Speichert alle Einstellungen von Lens in einer Datei</string>
+    <string name="preference_save_settings_filename">Name der gespeicherten Einstellungen</string>
+
+    <string name="preference_restore_settings">Einstellungen wiederherstellen</string>
+    <string name="preference_restore_settings_summary">Stellt zuvor gespeicherte Einstellungen wieder her. Dies überschreibt alle aktuellen Einstellungen mit den gespeicherten!</string>
+    <string name="preference_restore_settings_question">Diese Option erlaubt dir, eine der zuvor gespeicherten Einstellungsdateien auszuwählen. Achtung: Das Laden einer Datei überschreibt alle aktuellen Einstellungen!</string>
+
+    <string name="saved_settings">Gespeicherte Einstellungen</string>
+    <string name="save_settings_failed">Einstellungen konnten nicht gespeichert werden</string>
+    <string name="restore_settings_failed">Einstellungen konnten nicht wiederhergestellt werden</string>
+    <string name="open_files_saf_exception_generic">Kein Dateidialog auf diesem Gerät gefunden, Option wird nicht unterstützt</string>
+
+    <string name="preference_image_format">Bildformat</string>
+    <string name="preference_image_format_jpeg">JPEG</string>
+    <string name="preference_image_format_jpeg_r">Ultra HDR JPEG</string>
+    <string name="preference_image_format_webp">WebP</string>
+    <string name="preference_image_format_png">PNG</string>
+
+    <!-- beware of these strings for preference_nr_mode* being too long, otherwise too wide for popup menu -->
+    <string name="preference_nr_mode">NR-Modus</string>
+    <string name="preference_nr_mode_normal">Normal</string>
+    <string name="preference_nr_mode_low_light">Schwaches Licht</string>
+
+    <string name="preference_ui_placement_left">Oberfläche für Linkshänder</string>
+    <string name="preference_ui_placement_right">Oberfläche für Rechtshänder</string>
+    <string name="preference_ui_placement_top">Symbole oben (Hochformat)</string>
+
+    <string name="preference_show_face_detection">Symbol für Gesichtserkennung anzeigen</string>
+    <string name="preference_show_face_detection_summary">Ob ein Bildschirmsymbol zum Ein- oder Ausschalten der Gesichtserkennung angezeigt wird</string>
+    <string name="face_detection_enable">Gesichtserkennung aktivieren</string> <!-- for "ContentDescription" (used for accessibility, e.g., Google Talkback) -->
+    <string name="face_detection_disable">Gesichtserkennung deaktivieren</string> <!-- for "ContentDescription" (used for accessibility, e.g., Google Talkback) -->
+    <string name="face_detection_enabled">Gesichtserkennung aktiviert</string>
+    <string name="face_detection_disabled">Gesichtserkennung deaktiviert</string>
+
+    <string name="preference_show_auto_level">Symbol für automatisches Nivellieren anzeigen</string>
+    <string name="preference_show_auto_level_summary">Ob ein Bildschirmsymbol zum Ein- oder Ausschalten des automatischen Nivellierens angezeigt wird. Wenn es aktiviert ist, werden Fotos so gedreht, dass sie automatisch waagerecht zum Horizont sind.</string>
+    <string name="auto_level_enable">Automatisches Nivellieren aktivieren</string> <!-- for "ContentDescription" (used for accessibility, e.g., Google Talkback) -->
+    <string name="auto_level_disable">Automatisches Nivellieren deaktivieren</string> <!-- for "ContentDescription" (used for accessibility, e.g., Google Talkback) -->
+
+    <string name="preference_show_stamp">Symbol für Fotostempel anzeigen</string>
+    <string name="preference_show_stamp_summary">Ob ein Bildschirmsymbol zum Ein- oder Ausschalten des Fotostempels angezeigt wird</string>
+    <string name="stamp_enable">Fotostempel aktivieren</string> <!-- for "ContentDescription" (used for accessibility, e.g., Google Talkback) -->
+    <string name="stamp_disable">Fotostempel deaktivieren</string> <!-- for "ContentDescription" (used for accessibility, e.g., Google Talkback) -->
+    <string name="stamp_enabled">Fotostempel aktiviert</string>
+    <string name="stamp_disabled">Fotostempel deaktiviert</string>
+
+    <string name="preference_show_textstamp">Symbol für eigenen Textstempel anzeigen</string>
+    <string name="preference_show_textstamp_summary">Ob ein Bildschirmsymbol zum Festlegen eines eigenen Textes angezeigt wird, der auf das Foto gestempelt wird</string>
+
+    <string name="preference_show_white_balance_lock">Symbol für Sperre des automatischen Weißabgleichs anzeigen</string>
+    <string name="preference_show_white_balance_lock_summary">Ob ein Bildschirmsymbol zum Sperren oder Entsperren des automatischen Weißabgleichs angezeigt wird</string>
+    <string name="white_balance_lock">Weißabgleich sperren</string>
+    <string name="white_balance_unlock">Weißabgleich entsperren</string>
+    <string name="white_balance_locked">Weißabgleich gesperrt</string>
+    <string name="white_balance_unlocked">Weißabgleich entsperrt</string>
+
+    <string name="preference_show_exposure_lock">Symbol für Sperre der automatischen Belichtung anzeigen</string>
+    <string name="preference_show_exposure_lock_summary">Ob ein Bildschirmsymbol zum Sperren oder Entsperren der Belichtung angezeigt wird</string>
+    <string name="exposure_unlock">Belichtung entsperren</string>
+
+    <string name="preference_nr_mode_low_light_message">Modus „Schwaches Licht“: Bitte halte die Kamera ruhig</string>
+
+    <string name="photo_mode_panorama">Pano</string> <!-- keep short, as this shows in the popup menu; probably shouldn't be translated? -->
+    <string name="photo_mode_panorama_full">Panorama</string>
+
+    <string name="preference_screen_remote_control">Bluetooth-LE-Fernbedienung…</string>
+    <string name="preference_enable_remote">Bluetooth-LE-Fernbedienung aktivieren</string>
+    <string name="preference_enable_remote_summary">Bluetooth-LE-(BLE-)Fernbedienungsgeräte aktivieren</string>
+    <string name="preference_remote_type">Gerätetyp der Fernbedienung</string>
+
+    <string name="ble_not_supported">BLE nicht unterstützt</string>
+    <string name="scan_ble">BLE-Gerätesuche</string>
+    <string name="bluetooth_not_supported">Bluetooth nicht unterstützt.</string>
+    <string name="unknown_device">Unbekanntes Gerät</string>
+    <string name="preference_remote_disconnect_screen_dim">Bildschirm dimmen, wenn die Fernbedienung die Verbindung trennt</string>
+    <string name="preference_remote_disconnect_screen_dim_summary">Hinweis: Stelle die Standardhelligkeit vor dem Start von Lens auf das Minimum.</string>
+    <string name="preference_water_type">Salzwasser für Tiefenberechnungen verwenden</string>
+    <string name="preference_water_type_summary">Für Unterwassergehäuse verbessert es die Genauigkeit, wenn der richtige Wassertyp gewählt ist.</string>
+    <string name="remote_connected">Fernbedienung verbunden</string>
+
+    <string name="preference_stamp_geo_address">Adressen verwenden</string>
+    <!-- preference_stamp_geo_address_summary defined below -->
+    <string name="preference_stamp_geo_address_both">Adresse wenn möglich zusätzlich zu GPS-Koordinaten anzeigen</string>
+    <string name="preference_stamp_geo_address_prefer">Adresse gegenüber GPS-Koordinaten bevorzugen</string>
+    <string name="preference_stamp_geo_address_no">Adresse nicht anzeigen</string>
+
+    <string name="preference_show_store_location">Symbol für Speichern von Standortdaten anzeigen</string>
+    <string name="preference_show_store_location_summary">Ob ein Bildschirmsymbol zum Ein- oder Ausschalten von Standortdaten (Geotagging) angezeigt wird</string>
+    <string name="preference_location_enable">Standortdaten speichern</string>
+    <string name="preference_location_disable">Standortdaten nicht mehr speichern</string>
+
+    <string name="preference_histogram">Histogramm anzeigen</string>
+    <string name="preference_histogram_summary">Ob das Histogramm der auf dem Bildschirm angezeigten Farben dargestellt wird\n%s</string>
+    <string name="preference_histogram_off">Aus</string>
+    <string name="preference_histogram_rgb">RGB-Farben</string>
+    <string name="preference_histogram_luminance">Luminanz</string>
+    <string name="preference_histogram_value">Wert (Maximum)</string>
+    <string name="preference_histogram_intensity">Intensität (Durchschnitt)</string>
+    <string name="preference_histogram_lightness">Helligkeit (Durchschnitt von Min–Max)</string>
+
+    <string name="preference_zebra_stripes">Zebrastreifen anzeigen</string>
+    <string name="preference_zebra_stripes_summary">Wenn diese Option aktiviert ist, werden Zebrastreifen auf dem Bildschirm gezeichnet, die zeigen, wo die Kameravorschau überbelichtet ist.\n%s</string>
+    <string name="preference_zebra_stripes_off">Aus</string>
+    <string name="preference_zebra_stripes_70pc">70%</string> <!-- shouldn't escape %, not needed when shown in ListPreference -->
+    <string name="preference_zebra_stripes_80pc">80%</string> <!-- shouldn't escape %, not needed when shown in ListPreference -->
+    <string name="preference_zebra_stripes_90pc">90%</string> <!-- shouldn't escape %, not needed when shown in ListPreference -->
+    <string name="preference_zebra_stripes_93pc">93%</string> <!-- shouldn't escape %, not needed when shown in ListPreference -->
+    <string name="preference_zebra_stripes_95pc">95%</string> <!-- shouldn't escape %, not needed when shown in ListPreference -->
+    <string name="preference_zebra_stripes_97pc">97%</string> <!-- shouldn't escape %, not needed when shown in ListPreference -->
+    <string name="preference_zebra_stripes_98pc">98%</string> <!-- shouldn't escape %, not needed when shown in ListPreference -->
+    <string name="preference_zebra_stripes_99pc">99%</string> <!-- shouldn't escape %, not needed when shown in ListPreference -->
+    <string name="preference_zebra_stripes_100pc">100%</string> <!-- shouldn't escape %, not needed when shown in ListPreference -->
+
+    <string name="preference_focus_peaking">Fokus-Peaking</string>
+    <string name="preference_focus_peaking_summary">Wenn diese Option aktiviert ist, werden scharfe Kanten (Konturen) hervorgehoben. Das ist vor allem beim manuellen Fokus nützlich und kann helfen zu bestimmen, welche Bildbereiche scharf sind.\n%s</string>
+    <string name="preference_focus_peaking_off">Aus</string>
+    <string name="preference_focus_peaking_on">An</string>
+    <string name="preference_focus_peaking_color">Farbe für Fokus-Peaking</string>
+    <string name="preference_focus_peaking_color_summary">Welche Farbe zum Hervorheben der scharfen Kanten verwendet wird\n%s</string>
+
+    <string name="remaining">Verbleibend</string> <!-- images remaining for "processing" -->
+
+    <string name="preference_preview">Kameravorschau…</string>
+
+    <string name="cycle_flash">Blitz durchschalten</string>
+    <string name="preference_show_cycle_flash">Blitzsymbol anzeigen</string>
+    <string name="preference_show_cycle_flash_summary">Ob ein Bildschirmsymbol zum Durchschalten der Blitzoptionen angezeigt wird, statt die Blitzoptionen im Popup-Menü anzuzeigen. Beachte, dass die Taschenlampe bei Verwendung dieses Symbols nicht verfügbar ist.</string>
+
+    <string name="preference_raw_expo_bracketing">RAW für Belichtungsreihe erlauben</string>
+    <string name="preference_raw_expo_bracketing_summary">Ob die RAW-Option auch für den Belichtungsreihen-Fotomodus gelten soll (oder für den HDR-Modus, wenn „Alle Bilder für HDR-Modus speichern“ aktiviert ist). Wenn diese Option deaktiviert ist, werden in diesen Fotomodi nur Nicht-RAW-Bilder (JPEG usw.) gespeichert.</string>
+
+    <string name="preference_raw_focus_bracketing">RAW für Fokusreihe erlauben</string>
+    <string name="preference_raw_focus_bracketing_summary">Ob die RAW-Option auch für den Fokusreihen-Fotomodus gelten soll. Wenn diese Option deaktiviert ist, werden in Fokusreihen-Fotomodi nur Nicht-RAW-Bilder (JPEG usw.) gespeichert.</string>
+
+    <string name="cycle_raw">RAW-Modi durchschalten</string>
+    <string name="preference_show_cycle_raw">RAW-Symbol anzeigen</string>
+    <string name="preference_show_cycle_raw_summary">Ob ein Bildschirmsymbol zum Durchschalten der RAW-Modi angezeigt wird</string>
+
+    <string name="bluetooth_current_remote">Aktuelle Fernbedienung:</string>
+    <string name="bluetooth_scan">Suchen</string>
+
+    <string name="preference_stamp_style_shadowed">Text mit Schatten</string>
+    <string name="preference_stamp_style_plain">Einfacher Text</string>
+    <string name="preference_stamp_style_background">Text mit schattiertem Hintergrund</string>
+
+    <string name="image_saving_notification">Bilder werden gespeichert…</string>
+
+    <string name="finish_panorama">Panorama beenden</string>
+    <string name="cancel_panorama">Panorama abbrechen</string>
+    <string name="panorama_cancelled">Panorama abgebrochen</string>
+    <string name="failed_to_process_panorama">Panorama-Bild konnte nicht erstellt werden</string>
+
+    <string name="preference_panorama_crop">Automatisches Zuschneiden des Panoramas</string>
+    <string name="preference_panorama_crop_summary">Ob im Panoramamodus die welligen Ränder entfernt werden\n%s</string>
+
+    <string name="panorama_info">Um ein Panoramabild aufzunehmen, halte dein Gerät im Hochformat und tippe, um ein Foto zu machen und das Panorama zu starten. Drehe dann dein Gerät nach links oder rechts, um den mittigen weißen Kreis über den blauen Punkt zu bewegen. Nach jeder neuen Aufnahme drehst du dein Gerät weiter, um jeden neuen blauen Punkt abzudecken, der nacheinander erscheint.\n\nTippe auf das Häkchen, um das Panorama zu speichern, oder auf das Kreuz, um abzubrechen.\n\nBeachte, dass Panoramafotos Zeit für Verarbeitung und Speichern brauchen können.</string>
+
+    <string name="preference_panorama_save">Originalbilder des Panoramas</string>
+    <string name="preference_panorama_save_summary">Ob Originalbilder im Panoramamodus gespeichert werden. Beachte, dass das Speichern von Panoramafotos dadurch langsamer wird. Erlaubt außerdem die Option, eine XML-Datei zu speichern, die bei der Meldung von Panorama-Problemen nützlich sein kann.\n%s</string>
+
+    <string name="preference_panorama_save_no">Keine Originalbilder speichern</string>
+    <string name="preference_panorama_save_all">Originalbilder speichern</string>
+    <string name="preference_panorama_save_all_plus_debug">Originalbilder plus Debug-XML speichern</string>
+
+    <string name="camera_id">ID</string> <!-- ID as in camera ID -->
+
+    <string name="exposure_compensation_seekbar">Schieberegler zum Ändern der Belichtungskorrektur</string>
+
+    <string name="preference_image_format_summary">Wähle das Dateiformat zum Speichern von Fotos. Dies betrifft „Standard“-Fotos (nicht RAW). Ultra HDR wird für NR-, HDR-, Pano- und X-Modi nicht unterstützt. Beachte, dass das PNG-Format nicht wirklich verlustfrei ist, sondern aus einem JPEG mit 100%% Qualität umgewandelt wird.\n%s</string>
+
+    <string name="preference_camera_api">Kamera-API</string>
+    <string name="preference_camera_api_summary">Wähle die Camera2-API, um Zusatzfunktionen wie Manuellmodi für Belichtung, Fokus, Weißabgleich sowie RAW (wenn vom Gerät unterstützt) zu aktivieren. Das Ändern der API verursacht einen Neustart.\n%s</string>
+    <string name="preference_camera_api_old">Ursprüngliche Kamera-API</string>
+    <string name="preference_camera_api_camera2">Camera2-API</string>
+
+    <string name="preference_audio_control_summary">Foto/Video aufnehmen, wenn ein Geräusch erkannt wird.
+        Wenn aktiviert, verwende die Mikrofontaste auf dem Bildschirm zum Starten/Beenden des Lauschens.
+        \n%s</string>
+
+    <string name="intro_text">Tippe zum Fokussieren und drücke den runden blauen Auslöser, um Fotos aufzunehmen.
+        \n\nUm auf SD-Karten zu speichern, siehe Einstellungen/Weitere Kamerasteuerung/„Storage Access Framework“.
+        Für weitere Hilfe klicke in den Einstellungen auf „Online-Hilfe“.
+    </string>
+
+    <string name="preference_select_remote">Fernbedienungsgerät auswählen</string>
+
+    <string name="preference_video_rec709">REC709</string>
+    <string name="preference_video_srgb">sRGB</string>
+    <string name="preference_video_gamma">Gamma</string>
+    <string name="preference_video_profile_gamma">Video-Gammawert</string>
+    <string name="preference_video_profile_gamma_summary">Gammawert für Videos, wenn das Video-Bildprofil auf Gamma gesetzt ist\n%s</string>
+    <string name="preference_video_profile_gamma_1_6">1.6</string>
+    <string name="preference_video_profile_gamma_1_8">1.8</string>
+    <string name="preference_video_profile_gamma_1_9">1.9</string>
+    <string name="preference_video_profile_gamma_2_0">2.0</string>
+    <string name="preference_video_profile_gamma_2_1">2.1</string>
+    <string name="preference_video_profile_gamma_2_2">2.2</string>
+    <string name="preference_video_profile_gamma_2_3">2.3</string>
+    <string name="preference_video_profile_gamma_2_4">2.4</string>
+    <string name="preference_video_profile_gamma_2_6">2.6</string>
+    <string name="preference_video_profile_gamma_2_8">2.8</string>
+
+    <string name="preference_immersive_mode_off">Aus</string>
+    <string name="preference_immersive_mode_navigation">Virtuelle Navigationsschaltflächen auf dem Bildschirm ausblenden</string>
+    <string name="preference_immersive_mode_gui">Oberfläche ausblenden</string>
+    <string name="preference_immersive_mode_everything">Alles ausblenden</string>
+
+    <string name="preference_ghost_image_alpha">Deckkraft des Geisterbilds</string>
+    <string name="preference_ghost_image_alpha_summary">Alpha-Wert für Geisterbilder. Ein niedrigerer Wert bedeutet transparenter, ein höherer deckender.\n%s</string>
+
+    <string name="preference_zebra_stripes_foreground_color">Vordergrundfarbe der Zebrastreifen</string>
+    <string name="preference_zebra_stripes_foreground_color_summary">Farbe für die Vordergrundstreifen beim Anzeigen von Zebrastreifen.\n%s</string>
+    <string name="preference_zebra_stripes_background_color">Hintergrundfarbe der Zebrastreifen</string>
+    <string name="preference_zebra_stripes_background_color_summary">Farbe für die Hintergrundstreifen beim Anzeigen von Zebrastreifen.\n%s</string>
+
+    <string name="preference_zebra_stripes_color_black">Schwarz</string>
+    <string name="preference_zebra_stripes_color_red">Rot</string>
+    <string name="preference_zebra_stripes_color_orange">Orange</string>
+    <string name="preference_zebra_stripes_color_transparent">Transparent</string>
+    <string name="preference_zebra_stripes_color_white">Weiß</string>
+
+    <string name="external_camera">Externe Kamera</string>
+    <string name="ultrawide">Ultraweitwinkel</string>
+
+    <string name="switch_to_external_camera">Zur externen Kamera wechseln</string>
+    <string name="switch_to_unknown_camera">Kamera wechseln</string>
+    <string name="switch_multi_camera">Zwischen mehreren Kameras wechseln</string>
+    <string name="preference_multi_cam_button">Symbol für mehrere Kameras</string>
+    <string name="preference_multi_cam_button_summary">Wenn aktiviert, separate Schaltflächen zum Wechseln zwischen Front-/Rückkameras und zwischen mehreren front-/rückseitigen Kameras verwenden. Wenn deaktiviert, durchläuft das Kamera-wechseln-Symbol alle Kameras.</string>
+
+    <string name="preference_show_camera_id">Kamera-ID anzeigen</string>
+    <string name="preference_show_camera_id_summary">Aktuelle Kamera-ID-Nummer auf dem Bildschirm anzeigen</string>
+
+    <string name="preference_allow_long_press">Langdruck-Aktionen erlauben</string>
+    <string name="preference_allow_long_press_summary">Ob Langdruck-Aktionen erlaubt sind (z. B. langes Drücken auf die Galerie, um den Speicherort zu ändern).</string>
+
+    <string name="aperture">Blende</string>
+
+    <string name="error_features_4k">4K UHD</string>
+    <string name="error_features_bitrate">Bitrate</string>
+    <string name="error_features_frame_rate">Bildrate</string>
+    <string name="error_features_slow_motion">Zeitlupe</string>
+
+    <string name="preference_comment_ypr">Gieren, Neigen und Rollen speichern</string>
+    <string name="preference_comment_ypr_summary">Gieren, Neigen und Rollen des Geräts im Exif-Benutzerkommentar des Fotos speichern, nur für Nicht-RAW-Bilder (JPEG usw.)</string>
+
+    <string name="array_seekbar_preference_seekbar">Schieberegler zum Ändern des aktuellen Einstellungswerts</string>
+
+    <string name="preference_audio_control_none">Keine</string>
+    <string name="preference_audio_control_noise">Lautes Geräusch</string>
+    <string name="preference_audio_control_voice">Sprachbefehl: „cheese“</string> <!-- note that cheese shouldn't be translated, as we listen for this no matter what language is being used -->
+
+    <string name="preference_camera2_dummy_capture_hack">Dummy-Aufnahme-HDR/Expo-Fix aktivieren</string>
+    <string name="preference_camera2_dummy_capture_hack_summary">Versuche dies zu aktivieren, wenn dein Gerät Probleme beim Fotografieren in HDR- oder Expo-Fotomodi hat (wenn Expo-Bilder mit gleichen Belichtungen herauskommen). Nur relevant, wenn die schnelle HDR/Expo-Option unten ebenfalls aktiviert ist.</string>
+
+    <string name="permission_rationale_bluetooth_scan_connect">Bluetooth-Scan-/Verbindungsberechtigungen sind erforderlich, um Bluetooth-LE-Fernbedienungsgeräte zu finden und sich mit ihnen zu verbinden.</string>
+    <string name="unknown_device_no_permission">Unbekanntes Gerät (Bluetooth-Verbindungsberechtigung nicht verfügbar)</string>
+
+    <string name="photo_mode_x_auto">X-Auto</string> <!-- keep short, as this shows in the popup menu -->
+    <string name="photo_mode_x_auto_full">Erweiterung: Auto</string>
+    <string name="photo_mode_x_hdr">X-HDR</string> <!-- keep short, as this shows in the popup menu -->
+    <string name="photo_mode_x_hdr_full">Erweiterung: HDR</string>
+    <string name="photo_mode_x_night">X-Night</string> <!-- keep short, as this shows in the popup menu -->
+    <string name="photo_mode_x_night_full">Erweiterung: Nacht</string>
+    <string name="photo_mode_x_bokeh">X-Bokeh</string> <!-- keep short, as this shows in the popup menu -->
+    <string name="photo_mode_x_bokeh_full">Erweiterung: Bokeh</string>
+    <string name="photo_mode_x_beauty">X-Bty</string> <!-- keep short, as this shows in the popup menu -->
+    <string name="photo_mode_x_beauty_full">Erweiterung: Beauty / Gesichtsretusche</string>
+
+    <string name="preference_hdr_tonemapping">HDR-Tonemapping</string>
+    <string name="preference_hdr_tonemapping_summary">Algorithmus für Tonemapping im HDR-Fotomodus\n%s</string>
+    <string name="preference_hdr_tonemapping_clamp">Einfaches Begrenzen</string>
+    <string name="preference_hdr_tonemapping_exponential">Exponentiell</string>
+    <string name="preference_hdr_tonemapping_default">Standard</string>
+
+    <string name="preference_remove_device_exif">Geräte-Exif-Daten entfernen</string>
+    <string name="preference_remove_device_exif_summary">Ob Geräte-Exif-Metadaten aus Nicht-RAW-Fotos (JPEG usw.) entfernt werden. Dies entfernt keine Exif-Tags, die von anderen Einstellungen gesetzt werden, die Exif-Metadaten anwenden (z. B. Standort/Geotagging). Diese anderen Optionen sind unabhängig und überschreiben diese Einstellung. RAW/DNG und Videos sind nicht betroffen.\n%s</string>
+    <string name="preference_remove_device_exif_off">Geräte-Exif-Daten nicht entfernen</string>
+    <string name="preference_remove_device_exif_on">Geräte-Exif-Daten entfernen</string>
+    <string name="preference_remove_device_exif_keep_datetime">Entfernen außer Datum/Uhrzeit</string>
+
+    <string name="choose_camera">Kamera wählen:</string>
+
+    <string name="preference_show_focus_peaking">Symbol für Fokus-Peaking anzeigen</string>
+    <string name="preference_show_focus_peaking_summary">Ob ein Bildschirmsymbol zum Ein- oder Ausschalten von Fokus-Peaking angezeigt wird. Wenn Fokus-Peaking aktiviert ist, werden scharfe Kanten (Konturen) hervorgehoben. Siehe Einstellungen/Kameravorschau/„Fokus-Peaking“.</string>
+    <string name="focus_peaking_enable">Fokus-Peaking aktivieren</string> <!-- for "ContentDescription" (used for accessibility, e.g., Google Talkback) -->
+    <string name="focus_peaking_disable">Fokus-Peaking deaktivieren</string> <!-- for "ContentDescription" (used for accessibility, e.g., Google Talkback) -->
+
+    <string name="preference_photo_optimise_focus">Fokus optimieren für…</string>
+    <string name="preference_photo_optimise_focus_summary">Ob beim Fotografieren für Latenz oder Qualität optimiert wird. Nur relevant bei kontinuierlichem Fokusmodus. Optimierung auf Qualität stellt sicher, dass die Szene fokussiert ist, kann aber die Fotoaufnahme verzögern.\n%s</string>
+    <string name="preference_photo_optimise_focus_latency">Latenz</string>
+    <string name="preference_photo_optimise_focus_quality">Qualität</string>
+
+    <string name="preference_save_preshots">Vorschauaufnahmen speichern</string>
+    <string name="preference_save_preshots_summary">Wenn aktiviert, wird zu jedem Foto ein kurzes Video gespeichert, das Aufnahmen aus dem Moment vor der Fotoaufnahme enthält. Wird für Expo-, Fokusreihen- und Panoramamodi nicht unterstützt.\n%s</string>
+
+    <string name="telephoto">Telefoto</string>
+    <string name="auto_lens">Automatisches Objektiv</string>
+    <string name="lens">Objektiv</string>
+    <string name="physical_cameras_info">&#9432; Standardmäßig verwendet eine Kamera die automatische Objektivauswahl, das heißt der Zoompegel bestimmt, welches Objektiv verwendet wird. Dieses Menü erlaubt dir jedoch auch, ausdrücklich zu wählen, welches Objektiv verwendet wird.</string>
+
+    <string name="focus_bracketing_auto_source_distance">Automatische Quelle</string>
+
+    <string name="preference_allow_haptic_feedback">Vibrationsfeedback erlauben</string>
+    <string name="preference_allow_haptic_feedback_summary">Ob haptisches Vibrationsfeedback erlaubt ist, zum Beispiel beim Anpassen einiger Regler. Beachte, dass dazu auch Berührungsinteraktionen in den Einstellungen deines Geräts aktiviert sein müssen.</string>
+
+    <string name="cycle_lock_orientation">Ausrichtungssperre durchschalten</string>
+    <string name="preference_show_cycle_lock_orientation">Symbol für Ausrichtungssperre anzeigen</string>
+    <string name="preference_show_cycle_lock_orientation_summary">Ob ein Bildschirmsymbol zum Durchschalten der Festlegung der Foto-/Videoausrichtung auf Hoch- oder Querformat angezeigt wird.</string>
+
+    <string name="preference_show_preview_shots">Symbol für Vorschauaufnahmen anzeigen</string>
+    <string name="preference_show_preview_shots_summary">Ob ein Bildschirmsymbol zum Ein- oder Ausschalten von Vorschauaufnahmen angezeigt wird</string>
+    <string name="preview_shots_enable">Vorschauaufnahmen aktivieren</string> <!-- for "ContentDescription" (used for accessibility, e.g., Google Talkback) -->
+    <string name="preview_shots_disable">Vorschauaufnahmen deaktivieren</string> <!-- for "ContentDescription" (used for accessibility, e.g., Google Talkback) -->
+    <string name="preview_shots_enabled">Vorschauaufnahmen aktiviert</string>
+    <string name="preview_shots_disabled">Vorschauaufnahmen deaktiviert</string>
+
+    <string name="preference_gallery">Galerie</string>
+    <string name="preference_gallery_summary">Das Vorschaubild-Symbol öffnet eine auf deinem Gerät installierte Galerie-App. Wenn deine bevorzugte Galerie-App nicht als Option erscheint, versuche diese Option zu ändern.\n%s</string>
+    <string name="preference_gallery_include_legacy">Standard</string>
+    <string name="preference_gallery_exclude_legacy">Legacy ausschließen</string>
+    <string name="preference_gallery_all_editors">Editoren einschließen</string>
+
+    <string name="preference_remote_video_mode">Aktion der Fernbedienung während der Videoaufnahme</string>
+    <string name="preference_remote_video_mode_standard">Standard (Video starten/stoppen)</string>
+    <string name="preference_remote_video_mode_pause">Video pausieren/fortsetzen (nur auf dem Bildschirm stoppen)</string>
+
+    <!-- The following strings should not be translated (and shouldn't be included in language-specific strings.xml), in case they need updating -->
+
+    <!-- There's no point translating the What's New text (and shouldn't be included in language-specific strings.xml) - it'll be updated constantly, and change each version -->
+    <string name="licences_full_head">Vollständige Texte</string>
+    <string name="licences_full_gpl">GNU General Public License v3 (vollständiger Text)</string>
+    <string name="licences_full_apache">Apache-Lizenz 2.0 (vollständiger Text)</string>
+    <string name="licences_full_ofl">SIL Open Font License 1.1 (vollständiger Text)</string>
+    <!-- shared-about: contact row + privacy section (edit in /opt/projects/shared-about) -->
+    <string name="about_write_to">Schreib an %1$s</string>
+    <string name="about_no_mail_app">Es ist keine E-Mail-App installiert. Die Adresse lautet %1$s.</string>
+    <string name="privacy_who_title">Wer wir sind</string>
+    <string name="privacy_who">Diese App wird von wander wildwood hergestellt, einer unabhängigen Entwicklerin bzw. einem Entwickler: eine Person, kein Unternehmen. Damit ist wander wildwood die Verantwortliche für alles, was die App selbst verarbeitet, und das ist sehr wenig: Was du eingibst, bleibt auf diesem Telefon, es sei denn, du sendest es selbst irgendwohin, und bei der Entwicklerin kommt nichts an.</string>
+    <string name="privacy_contact_title">So erreichst du uns</string>
+    <string name="privacy_contact">Schreib an email@wanderthe.dev, zu deinen Daten oder allem anderen.</string>
+    <string name="privacy_rights_title">Deine Rechte</string>
+    <string name="privacy_rights">Nach der DSGVO kannst du Auskunft über die zu dir gespeicherten Daten verlangen, ihre Berichtigung oder Löschung, die Einschränkung der Verarbeitung oder Widerspruch dagegen, eine Kopie mitnehmen, eine Einwilligung widerrufen und dich bei einer Datenschutzbehörde beschweren. Da die App das Gespeicherte nur auf deinem Telefon hält, kannst du das meiste selbst tun: die App-Daten in Androids Einstellungen löschen oder die App deinstallieren.</string>
+    <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
+    <string name="privacy_basis">Die App übermittelt der Entwicklerin keine personenbezogenen Daten, daher braucht die Entwicklerin dafür keine Rechtsgrundlage nach der DSGVO. Was die App auf diesem Telefon tut, tut sie für dich und deinen eigenen Gebrauch.</string>
+    <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die App-Daten in Androids Einstellungen löschst oder die App deinstallierst. Was außerhalb der App gespeichert, geteilt oder synchronisiert wird, bleibt dort, bis es dort entfernt wird.</string>
+    <string name="privacy_home">Wenn Home, der Launcher der Autorin, auf dem Telefon ist, folgt die App dessen Dunkelmodus-Schalter. Sie fragt Home nur, ob der Dunkelmodus an ist, und die Antwort bleibt auf dem Telefon.</string>
+    <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
+    <!-- /shared-about -->
+    <string name="settings_dark">Dunkelmodus</string>
+    <string name="page_arrow_previous">Vorherige Seite</string>
+    <string name="page_arrow_next">Nächste Seite</string>
+</resources>
