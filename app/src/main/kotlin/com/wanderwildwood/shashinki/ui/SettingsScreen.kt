@@ -2,8 +2,9 @@ package com.wanderwildwood.shashinki.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +23,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,7 +38,6 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import com.mudita.mmd.components.buttons.OutlinedButtonMMD
-import com.mudita.mmd.components.switcher.SwitchMMD
 import com.mudita.mmd.components.text.TextMMD
 import com.mudita.mmd.components.text_field.TextFieldMMD
 import net.sourceforge.opencamera.MainActivity
@@ -46,15 +48,10 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.state.ToggleableState
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.toggleableState
 
 /**
- * Eight of Open Camera's 177 settings, saving to the SD card, and a preview for printers: the ones that change what a photo or a video is, or what
- * taking one is like. The rest keep Open Camera's own defaults, which are good ones.
+ * A few of Open Camera's 177 settings, saving to the SD card, and a preview for printers: the ones
+ * that change what a photo or a video is, or what taking one is like. The rest keep Open Camera's own defaults, which are good ones.
  *
  * Each row writes the same preference Open Camera's own settings screen wrote, under the same
  * key, so the camera reads it as it always has. Closing this screen asks Open Camera to reread
@@ -79,6 +76,10 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    // The page showing, null for the first one. Back goes there before it leaves Settings: this
+    // handler is added after the one that closes Settings, so it is asked first.
+    var page by rememberSaveable { mutableStateOf<Page?>(null) }
+    BackHandler(enabled = page != null) { page = null }
     var aboutOpen by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf<Pick?>(null) }
     var folderOpen by remember { mutableStateOf(false) }
@@ -109,9 +110,17 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             TopAppBarMMD(
-                title = { TextMMD(text = stringResource(R.string.shashinki_settings)) },
-                navigationIcon = { BarButton(Icons.Close, stringResource(R.string.shashinki_cd_close), onClose) },
-                actions = { BarButton(Icons.Info, stringResource(R.string.shashinki_cd_about)) { aboutOpen = true } },
+                title = { TextMMD(text = stringResource(page?.title ?: R.string.shashinki_settings)) },
+                navigationIcon = {
+                    if (page == null) {
+                        BarButton(Icons.Close, stringResource(R.string.shashinki_cd_close), onClose)
+                    } else {
+                        BarButton(Icons.Back, stringResource(R.string.shashinki_cd_back)) { page = null }
+                    }
+                },
+                actions = {
+                    if (page == null) BarButton(Icons.Info, stringResource(R.string.shashinki_cd_about)) { aboutOpen = true }
+                },
             )
         },
     ) { padding ->
@@ -141,160 +150,168 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
         val sdOn = SdCard.on(activity)
         val sdHere = SdCard.here(activity)
         val sdChoice = SdCard.choice(activity)
-        PagedColumn(modifier = Modifier.fillMaxSize().padding(padding), contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 12.dp)) {
-            item { Spacer(Modifier.height(8.dp)) }
+        val pictureLabel = pictureSize?.let { (w, h) -> sizeLabel(w, h) } ?: stringResource(R.string.shashinki_unknown)
+        val videoLabel = videoQuality?.let { info?.videoNames?.get(it) } ?: stringResource(R.string.shashinki_unknown)
+        val sdWarning = when (sdChoice.why) {
+            SdCard.Fallback.MISSING -> stringResource(R.string.shashinki_sd_card_missing)
+            SdCard.Fallback.FULL -> stringResource(R.string.shashinki_sd_card_full)
+            SdCard.Fallback.NONE -> null
+        }
+        val galleryValue = galleryFolder?.let {
+            stringResource(
+                if (galleryReadable) R.string.shashinki_gallery_folder else R.string.shashinki_gallery_folder_unreadable,
+                GalleryFolder.name(it),
+            )
+        } ?: stringResource(if (galleryAll) R.string.shashinki_gallery_all else R.string.shashinki_gallery_last)
+        // What the door to saving says: the folder, unless something there needs looking at.
+        val savingValue = listOfNotNull(
+            sdWarning,
+            galleryValue.takeIf { galleryFolder != null && !galleryReadable },
+        ).joinToString("\n").ifEmpty { "DCIM/$folder" }
 
-            item {
-                Setting(
-                    title = stringResource(R.string.shashinki_picture_size),
-                    value = pictureSize?.let { (w, h) -> sizeLabel(w, h) } ?: stringResource(R.string.shashinki_unknown),
-                    note = info?.nightMaxMp?.takeIf { it > 0 }?.let { stringResource(R.string.shashinki_night_size_note, it) },
-                    onClick = { picking = Pick.PICTURE },
-                )
-            }
-            item {
-                Setting(
-                    title = stringResource(R.string.shashinki_video_size),
-                    value = videoQuality?.let { info?.videoNames?.get(it) } ?: stringResource(R.string.shashinki_unknown),
-                    onClick = { picking = Pick.VIDEO },
-                )
-            }
-            if (info?.steady == true) {
-                item {
-                    Toggle(
-                        title = stringResource(R.string.shashinki_steady_video),
-                        note = stringResource(R.string.shashinki_steady_video_note),
-                        on = steady,
-                    ) {
-                        prefs.edit().putBoolean(PreferenceKeys.VideoStabilizationPreferenceKey, it).apply()
-                        changed()
+        // Each page has its own place in its list.
+        key(page) {
+            PagedColumn(modifier = Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(start = 20.dp, end = 12.dp)) {
+                item { Spacer(Modifier.height(8.dp)) }
+
+                when (page) {
+                    null -> {
+                        item {
+                            DoorRow(stringResource(R.string.shashinki_page_photos), pictureLabel) { page = Page.PHOTOS }
+                        }
+                        item {
+                            DoorRow(stringResource(R.string.shashinki_page_video), videoLabel) { page = Page.VIDEO }
+                        }
+                        item {
+                            DoorRow(
+                                stringResource(R.string.shashinki_page_shooting),
+                                stringResource(R.string.shashinki_page_shooting_note),
+                            ) { page = Page.SHOOTING }
+                        }
+                        item {
+                            DoorRow(stringResource(R.string.shashinki_page_saving), savingValue) { page = Page.SAVING }
+                        }
+                        if (DarkMode.ownSwitch(activity)) item {
+                            SwitchRow(stringResource(R.string.settings_dark), DarkMode.on) {
+                                DarkMode.set(activity, it)
+                            }
+                        }
+                    }
+
+                    Page.PHOTOS -> {
+                        item {
+                            ValueRow(stringResource(R.string.shashinki_picture_size), pictureLabel) { picking = Pick.PICTURE }
+                        }
+                        item {
+                            ValueRow(stringResource(R.string.shashinki_quality), stringResource(R.string.shashinki_quality_value, quality)) {
+                                val next = QUALITIES[(QUALITIES.indexOf(quality) + 1) % QUALITIES.size]
+                                prefs.edit().putString(PreferenceKeys.QualityPreferenceKey, next).apply()
+                                changed()
+                            }
+                        }
+                        item {
+                            SwitchRow(
+                                stringResource(R.string.shashinki_location),
+                                location,
+                                note = stringResource(R.string.shashinki_location_note),
+                            ) { on ->
+                                prefs.edit().putBoolean(PreferenceKeys.LocationPreferenceKey, on).apply()
+                                // Android asks once; Open Camera starts reading the position when this screen
+                                // closes and it rereads its settings.
+                                if (on && activity.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                                    ActivityCompat.requestPermissions(
+                                        activity,
+                                        arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
+                                        // The camera's own handler answers this one: it turns the setting back
+                                        // off when the answer is no, and the screen reads that on resume.
+                                        net.sourceforge.opencamera.PermissionHandler.MY_PERMISSIONS_REQUEST_LOCATION,
+                                    )
+                                }
+                                changed()
+                            }
+                        }
+                        item {
+                            SwitchRow(
+                                stringResource(R.string.shashinki_print_preview),
+                                printPreview,
+                                note = stringResource(R.string.shashinki_print_preview_note),
+                            ) {
+                                PrintPreview.set(activity, it)
+                                changed()
+                            }
+                        }
+                    }
+
+                    Page.VIDEO -> {
+                        item {
+                            ValueRow(stringResource(R.string.shashinki_video_size), videoLabel) { picking = Pick.VIDEO }
+                        }
+                        if (info?.steady == true) {
+                            item {
+                                SwitchRow(
+                                    stringResource(R.string.shashinki_steady_video),
+                                    steady,
+                                    note = stringResource(R.string.shashinki_steady_video_note),
+                                ) {
+                                    prefs.edit().putBoolean(PreferenceKeys.VideoStabilizationPreferenceKey, it).apply()
+                                    changed()
+                                }
+                            }
+                        }
+                    }
+
+                    Page.SHOOTING -> {
+                        item {
+                            ValueRow(
+                                stringResource(R.string.shashinki_timer),
+                                if (timer == "0") stringResource(R.string.shashinki_off) else stringResource(R.string.shashinki_seconds, timer),
+                            ) {
+                                val next = TIMERS[(TIMERS.indexOf(timer).coerceAtLeast(0) + 1) % TIMERS.size]
+                                prefs.edit().putString(PreferenceKeys.TimerPreferenceKey, next).apply()
+                                changed()
+                            }
+                        }
+                        item {
+                            SwitchRow(stringResource(R.string.shashinki_shutter_sound), shutterSound) {
+                                prefs.edit().putBoolean(PreferenceKeys.ShutterSoundPreferenceKey, it).apply()
+                                changed()
+                            }
+                        }
+                        item {
+                            SwitchRow(
+                                stringResource(R.string.shashinki_tap_capture),
+                                tapCapture,
+                                note = stringResource(R.string.shashinki_tap_capture_note),
+                            ) {
+                                prefs.edit().putString(PreferenceKeys.TouchCapturePreferenceKey, if (it) "single" else "none").apply()
+                                changed()
+                            }
+                        }
+                        item {
+                            SwitchRow(stringResource(R.string.shashinki_grid), grid) {
+                                prefs.edit().putBoolean(Defaults.GRID, it).apply()
+                                changed()
+                            }
+                        }
+                    }
+
+                    Page.SAVING -> {
+                        item {
+                            ValueRow(stringResource(R.string.shashinki_folder), "DCIM/$folder") { folderOpen = true }
+                        }
+                        if (sdHere || sdOn) {
+                            item {
+                                SwitchRow(stringResource(R.string.shashinki_sd_card), sdOn, note = sdWarning) {
+                                    SdCard.set(activity, it)
+                                    changed()
+                                }
+                            }
+                        }
+                        item {
+                            ValueRow(stringResource(R.string.shashinki_gallery_button), galleryValue) { galleryOpen = true }
+                        }
                     }
                 }
-            }
-            item {
-                Setting(
-                    title = stringResource(R.string.shashinki_quality),
-                    value = stringResource(R.string.shashinki_quality_value, quality),
-                    onClick = {
-                        val next = QUALITIES[(QUALITIES.indexOf(quality) + 1) % QUALITIES.size]
-                        prefs.edit().putString(PreferenceKeys.QualityPreferenceKey, next).apply()
-                        changed()
-                    },
-                )
-            }
-            item {
-                Setting(
-                    title = stringResource(R.string.shashinki_timer),
-                    value = if (timer == "0") stringResource(R.string.shashinki_off) else stringResource(R.string.shashinki_seconds, timer),
-                    onClick = {
-                        val next = TIMERS[(TIMERS.indexOf(timer).coerceAtLeast(0) + 1) % TIMERS.size]
-                        prefs.edit().putString(PreferenceKeys.TimerPreferenceKey, next).apply()
-                        changed()
-                    },
-                )
-            }
-            item {
-                Toggle(
-                    title = stringResource(R.string.shashinki_shutter_sound),
-                    on = shutterSound,
-                ) {
-                    prefs.edit().putBoolean(PreferenceKeys.ShutterSoundPreferenceKey, it).apply()
-                    changed()
-                }
-            }
-            item {
-                Toggle(
-                    title = stringResource(R.string.shashinki_location),
-                    note = stringResource(R.string.shashinki_location_note),
-                    on = location,
-                ) { on ->
-                    prefs.edit().putBoolean(PreferenceKeys.LocationPreferenceKey, on).apply()
-                    // Android asks once; Open Camera starts reading the position when this screen
-                    // closes and it rereads its settings.
-                    if (on && activity.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-                        ActivityCompat.requestPermissions(
-                            activity,
-                            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
-                            // The camera's own handler answers this one: it turns the setting back
-                            // off when the answer is no, and the screen reads that on resume.
-                            net.sourceforge.opencamera.PermissionHandler.MY_PERMISSIONS_REQUEST_LOCATION,
-                        )
-                    }
-                    changed()
-                }
-            }
-            item {
-                Toggle(
-                    title = stringResource(R.string.shashinki_print_preview),
-                    note = stringResource(R.string.shashinki_print_preview_note),
-                    on = printPreview,
-                ) {
-                    PrintPreview.set(activity, it)
-                    changed()
-                }
-            }
-            item {
-                Toggle(
-                    title = stringResource(R.string.shashinki_tap_capture),
-                    note = stringResource(R.string.shashinki_tap_capture_note),
-                    on = tapCapture,
-                ) {
-                    prefs.edit().putString(PreferenceKeys.TouchCapturePreferenceKey, if (it) "single" else "none").apply()
-                    changed()
-                }
-            }
-            item {
-                Toggle(
-                    title = stringResource(R.string.shashinki_grid),
-                    on = grid,
-                ) {
-                    prefs.edit().putBoolean(Defaults.GRID, it).apply()
-                    changed()
-                }
-            }
-            if (DarkMode.ownSwitch(activity)) item {
-                Toggle(
-                    title = stringResource(R.string.settings_dark),
-                    on = DarkMode.on,
-                ) {
-                    DarkMode.set(activity, it)
-                }
-            }
-            item {
-                Setting(
-                    title = stringResource(R.string.shashinki_folder),
-                    value = "DCIM/$folder",
-                    onClick = { folderOpen = true },
-                )
-            }
-            if (sdHere || sdOn) {
-                item {
-                    Toggle(
-                        title = stringResource(R.string.shashinki_sd_card),
-                        note = when (sdChoice.why) {
-                            SdCard.Fallback.MISSING -> stringResource(R.string.shashinki_sd_card_missing)
-                            SdCard.Fallback.FULL -> stringResource(R.string.shashinki_sd_card_full)
-                            SdCard.Fallback.NONE -> null
-                        },
-                        on = sdOn,
-                    ) {
-                        SdCard.set(activity, it)
-                        changed()
-                    }
-                }
-            }
-            item {
-                Setting(
-                    title = stringResource(R.string.shashinki_gallery_button),
-                    value = galleryFolder?.let {
-                        stringResource(
-                            if (galleryReadable) R.string.shashinki_gallery_folder else R.string.shashinki_gallery_folder_unreadable,
-                            GalleryFolder.name(it),
-                        )
-                    }
-                        ?: stringResource(if (galleryAll) R.string.shashinki_gallery_all else R.string.shashinki_gallery_last),
-                    onClick = { galleryOpen = true },
-                )
             }
         }
     }
@@ -309,6 +326,7 @@ fun SettingsScreen(activity: MainActivity, onClose: () -> Unit) {
                 ?: info?.currentPicture?.let { listOf(it.first, it.second) }
             PickDialog(
                 title = stringResource(R.string.shashinki_picture_size),
+                note = info?.nightMaxMp?.takeIf { it > 0 }?.let { stringResource(R.string.shashinki_night_size_note, it) },
                 options = sizes.map { (w, h) -> sizeLabel(w, h) },
                 chosen = sizes.indexOfFirst { listOf(it.first, it.second) == current },
                 onChoose = { i ->
@@ -385,6 +403,14 @@ internal fun folderNameOk(name: String): Boolean =
 
 private enum class Pick { PICTURE, VIDEO }
 
+/** The pages behind the first one, each with the name its title bar says. */
+private enum class Page(val title: Int) {
+    PHOTOS(R.string.shashinki_page_photos),
+    VIDEO(R.string.shashinki_page_video),
+    SHOOTING(R.string.shashinki_page_shooting),
+    SAVING(R.string.shashinki_page_saving),
+}
+
 private val QUALITIES = listOf("85", "90", "95", "100")
 private val TIMERS = listOf("0", "3", "5", "10")
 
@@ -402,31 +428,6 @@ private fun sizeLabel(w: Int, h: Int): String {
 }
 
 @Composable
-private fun Setting(title: String, value: String, note: String? = null, onClick: () -> Unit) {
-    Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onClick).padding(vertical = 14.dp)) {
-        TextMMD(text = title, style = MaterialTheme.typography.bodyMedium)
-        TextMMD(text = value, style = MaterialTheme.typography.bodySmall)
-        if (note != null) TextMMD(text = note, style = MaterialTheme.typography.bodySmall)
-    }
-}
-
-/** A row and a switch; the row takes the press, the switch only draws the state. */
-@Composable
-private fun Toggle(title: String, on: Boolean, note: String? = null, onChange: (Boolean) -> Unit) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().semantics { role = Role.Switch; toggleableState = ToggleableState(on) }.clickable { onChange(!on) }.padding(vertical = 14.dp),
-    ) {
-        Column(Modifier.weight(1f)) {
-            TextMMD(text = title, style = MaterialTheme.typography.bodyMedium)
-            if (note != null) TextMMD(text = note, style = MaterialTheme.typography.bodySmall)
-        }
-        Spacer(Modifier.width(12.dp))
-        SwitchMMD(checked = on, onCheckedChange = null)
-    }
-}
-
-@Composable
 internal fun BarButton(icon: androidx.compose.ui.graphics.vector.ImageVector, description: String, onClick: () -> Unit) {
     androidx.compose.foundation.layout.Box(Modifier.size(48.dp).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
         Icon(icon, description, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(22.dp))
@@ -435,11 +436,20 @@ internal fun BarButton(icon: androidx.compose.ui.graphics.vector.ImageVector, de
 
 /** One of a list, the chosen one marked in its own words rather than by a tick. */
 @Composable
-private fun PickDialog(title: String, options: List<String>, chosen: Int, onChoose: (Int) -> Unit, onDismiss: () -> Unit) {
+private fun PickDialog(
+    title: String,
+    options: List<String>,
+    chosen: Int,
+    onChoose: (Int) -> Unit,
+    onDismiss: () -> Unit,
+    note: String? = null,
+) {
     EInkDialog(onDismiss = onDismiss) {
         TextMMD(text = title, style = MaterialTheme.typography.bodyLarge)
+        if (note != null) TextMMD(text = note, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(8.dp))
-        PagedColumn(modifier = Modifier.fillMaxWidth().height(300.dp)) {
+        // Shorter under a note, so the Close button stays on the screen.
+        PagedColumn(modifier = Modifier.fillMaxWidth().height(if (note == null) 300.dp else 240.dp)) {
             items(options.size) { i ->
                 TextMMD(
                     text = if (i == chosen) stringResource(R.string.shashinki_in_use, options[i]) else options[i],

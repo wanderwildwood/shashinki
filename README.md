@@ -6,7 +6,7 @@ Photos and video with a plain viewfinder, built on [Open Camera](https://opencam
 
 | | | | |
 |---|---|---|---|
-| ![Taking a photo](screenshots/1-photo.png) | ![Video](screenshots/2-video.png) | ![Settings](screenshots/3-settings.png) | ![More settings](screenshots/4-more-settings.png) |
+| ![Taking a photo](screenshots/1-photo.png) | ![Video](screenshots/2-video.png) | ![Settings](screenshots/3-settings.png) | ![Shutter and viewfinder settings](screenshots/4-more-settings.png) |
 
 ## Features
 
